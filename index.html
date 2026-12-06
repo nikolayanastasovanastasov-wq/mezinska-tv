@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Spa Villa Mezinska</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bg"><div class="bgl" id="bgA"></div><div class="bgl" id="bgB"></div></div>
+  <div id="shade"></div>
+  <div id="grain"></div>
+
+  <header id="top">
+    <div class="brand">SPA VILLA <span>·</span> MEZINSKA</div>
+    <div class="clock"><div id="time">--:--</div><div id="date"></div><div id="nowTemp"></div></div>
+  </header>
+
+  <main id="view"></main>
+
+  <nav id="menu"></nav>
+  <div id="hint"></div>
+
+  <div id="idle">
+    <div class="bgl" id="idA"></div><div class="bgl" id="idB"></div>
+    <div class="idle-shade"></div>
+    <div class="idle-brand">
+      <div class="idle-logo">SPA VILLA <span>·</span> MEZINSKA</div>
+      <div class="idle-time" id="idleTime"></div>
+      <div class="idle-hint" id="idleHint"></div>
+    </div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

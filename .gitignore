@@ -1,0 +1,6 @@
+tv.apk
+*.py
+.DS_Store
+netlify.toml
+_headers
+.netlify/
