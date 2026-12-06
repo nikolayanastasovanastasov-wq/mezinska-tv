@@ -200,12 +200,12 @@ window.MEZ_DATA = {
       kicker: { bg: "Джакузи и сауна", en: "Hot tub and sauna" },
       items: [
         { ic: "cover", clip: "video/pokrivalo.mp4", video: "qr/video-cover.svg", img: "img/12-dvor-dzhakuzi.jpg", /* №35 видео покривалото: youtu.be/YfN-lQ4TfXY */
-          bg: { t: "Покривалото", steps: [
+          bg: { t: "Как да отворите джакузито", s: "Как се отваря", steps: [
             "Повдигнете покривалото и го сгънете на две",
             "Натиснете стойката с крак, повдигнете с ръка и го оставете изправено на стойката",
             "Най-лесно е с двама — по един от всяка страна"],
             ask: "Пазете покривалото и го затваряйте винаги, когато не ползвате джакузито — така водата остава топла и чиста. За кратко време се наложи да купим няколко нови покривала." },
-          en: { t: "The cover", steps: [
+          en: { t: "How to open the hot tub", s: "How to open", steps: [
             "Lift the cover and fold it in half",
             "Press the lifter with your foot, lift with your hand and leave it upright on the lifter",
             "Easiest with two people — one on each side"],
