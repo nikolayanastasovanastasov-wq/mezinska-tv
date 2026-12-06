@@ -148,7 +148,7 @@
     if (it.kind === 'weather' && weather && weather.current) sub = Math.round(weather.current.temperature_2m) + '°';
     return '<div class="gc focusable' + (it.img ? ' ph' : ' pg') + (it.kind ? ' k-' + it.kind : '') + '" data-act="card" data-s="' + sid + '" data-i="' + i + '">' +
       (it.img ? '<div class="gi" style="background-image:url(\'' + it.img + '\')"></div>' : '<div class="gp">' + pic(it.ic) + '</div>') +
-      '<div class="gs"></div><div class="gic">' + pic(it.ic) + '</div>' +
+      '<div class="gs"></div><div class="gic">' + pic(it.ic) + '</div>' + (it.flag ? '<div class="flag">' + (lang === 'bg' ? 'Важно' : 'Important') + '</div>' : '') +
       '<div class="gt">' + esc(c.s || c.t) + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div></div>';
   }
   /* ---------- приложения на телевизора (само Samsung) ---------- */
