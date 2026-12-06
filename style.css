@@ -320,3 +320,5 @@ html.tz .bgl{transition:opacity .5s!important}
 .gc.k-app .gt{color:#fff}
 .gc.k-app:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55));pointer-events:none}
 .gc.k-app .gt{z-index:2}
+/* „в Спа Вила Мезинска“ — шрифтът на заглавието, златно */
+.hero .guest.brandsub{font-family:'Forum',serif;font-style:normal;font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:58px;color:var(--gold);margin-top:14px}

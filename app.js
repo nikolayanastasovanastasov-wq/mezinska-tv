@@ -243,7 +243,7 @@
     if (view === 'home') {
       h += '<div class="home hero fade-in"><div class="kicker">' + esc(T('place')) + '</div>' +
         '<div class="h1">' + esc(C.guest ? T('welcome') : T('welcomeHome')) + '</div>' +
-        (C.guest ? '<div class="guest">' + esc(C.guest) + '</div>' : '<div class="guest">' + esc(T('welcomeSub')) + '</div>') +
+        (C.guest ? '<div class="guest">' + esc(C.guest) + '</div>' : '<div class="guest brandsub">' + esc(T('welcomeSub')) + '</div>') +
         '<div class="langbtn focusable" data-act="lang">' + icon('globe') + '<span>' + esc(T('langName')) + '</span></div></div>';
       h += railsHtml();
       if (C.wifiName) {
