@@ -254,7 +254,7 @@ window.MEZ_DATA = {
       title: { bg: "Двор", en: "Garden" },
       kicker: { bg: "Барбекю и веранда", en: "Barbecue and veranda" },
       items: [
-        { ic: "grill", clip: "video/barbekyu.mp4", video: "qr/video-bbq.svg", img: "img/barbekyu.jpg", /* №38 газовият вентил, №39 резервната бутилка */
+        { flag: true, ic: "grill", clip: "video/barbekyu.mp4", video: "qr/video-bbq.svg", img: "img/barbekyu.jpg", /* №38 газовият вентил, №39 резервната бутилка */
           bg: { t: "Газово барбекю", steps: [
             "Преди готвене намажете леко скарата с мазнина — приборите са в шкафа в кухнята",
             "Гответе на по-слаб огън — на силен пламък капе мазнина и храната изгаря",
