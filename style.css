@@ -323,3 +323,17 @@ html.tz .bgl{transition:opacity .5s!important}
 /* червено флагче „Важно“ на плочка */
 .gc .flag{position:absolute;top:16px;right:16px;z-index:3;background:#c62828;color:#fff;font-family:'Jost',sans-serif;font-weight:600;font-size:20px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:4px}
 .strip .gt{white-space:normal}
+
+/* 07.12 червена плочка с иконка (tile: "red") — напр. Теч? Спрете водата */
+.gc.t-red{background:radial-gradient(circle at 50% 38%,#9b2226 0%,#5a1114 100%)}
+.gc.t-red .gp svg{stroke:#fff}
+.gc.t-red .flag{background:#fff;color:#9b2226}
+.gc.t-warn{background:radial-gradient(circle at 50% 38%,#b8741a 0%,#6e3f0c 100%)}
+.gc.t-warn .gp svg{stroke:#fff}
+/* 08.12 над 10 карти → 6 на ред (2 реда до 12 карти) */
+.grid.many6 .gc{width:265px;height:290px;margin-right:20px}
+.grid.many6 .gc:nth-child(4n),.grid.many6 .gc:nth-child(5n){margin-right:20px}
+.grid.many6 .gc:nth-child(6n){margin-right:0}
+.grid.many6 .gp svg{width:120px;height:120px}
+.grid.many6 .gt{font-size:29px}
+.grid.many6 .gc .flag{font-size:16px;padding:5px 10px;top:12px;right:12px}

@@ -32,8 +32,8 @@ window.MEZ_DATA = {
     { id: "house",   img: "img/06-hol-kamina.jpg",      bg: "Къщата",    en: "House",     icon: "home" },
     { id: "info",    img: "img/07-hol-trapezaria.jpg",  bg: "Важно",     en: "Info",      icon: "info" },
     { id: "kitchen", img: "img/10-kuhnya.jpg",          bg: "Кухня",     en: "Kitchen",   icon: "coffee" },
+    { id: "help",                                       bg: "Аварии",    en: "Emergencies", icon: "help" },
     { id: "around",  img: "img/DJI_0870.jpg",           bg: "Наоколо",   en: "Around",    icon: "pin" },
-    { id: "help",                                       bg: "Помощ",     en: "Help",      icon: "help" },
     { id: "again",   img: "img/vecher-hd.jpg",          bg: "Елате пак", en: "Come back", icon: "heart" }
   ],
 
@@ -55,28 +55,52 @@ window.MEZ_DATA = {
             "Can’t connect? The white router is in the bedroom — name and password are underneath",
             "No internet? Unplug the router for a minute and plug it back in",
             "Fast internet — good for work and video calls"] } },
-        { ic: "thermo", img: null, /* №12 дисплеят над кафемашината, №13 конвекторите */
-          bg: { t: "Топло и уютно", s: "Отопление", big: "22–24 °C", steps: [
-            "Температурата се сменя от дисплея над кафемашината",
-            "Подовото отопление пускаме ние — още преди да пристигнете",
+        { tile: "icon", ic: "thermo", img: "img/otoplenie.jpg", /* 08.12 IMG_3267: панел ENGO над кафемашината */
+          bg: { t: "Отопление и охлаждане", s: "Отопление", big: "22–24 °C", steps: [
+            "Панелът за отопление и охлаждане е над кафемашината",
+            "С бутоните − и + (1) изберете температурата",
+            "Потвърдете с бутона ✓ (2)",
             "Горе в спалните има конвектори — пускате ги, ако ви е хладно",
             "Твърде топло или студено? Пишете на Ники — оправяме го от разстояние"] },
-          en: { t: "Warm and cosy", s: "Heating", big: "22–24 °C", steps: [
-            "Change the temperature on the display above the coffee machine",
-            "We switch the floor heating on before you arrive",
+          en: { t: "Heating and cooling", s: "Heating", big: "22–24 °C", steps: [
+            "The heating and cooling panel is above the coffee machine",
+            "Use the − and + buttons (1) to choose the temperature",
+            "Confirm with the ✓ button (2)",
             "The upstairs bedrooms have convector heaters — turn them on if you feel cold",
             "Too warm or too cold? Message Nicky — we fix it remotely"] } },
-        { ic: "drop", img: null, /* №8 таблото на бойлера */
+        { tile: "icon", ic: "drop", img: "img/boyler.jpg", /* №8 таблото на бойлера — снимки IMG_3241/3242/3246 (07.12) */
           bg: { t: "Топла вода", steps: [
-            "Бойлерът има табло на 2-ри етаж — вляво от вратата на банята",
+            "Таблото на бойлера е на 2-ри етаж — вляво от вратата на банята",
+            "Свети червено — бойлерът работи. Свети синьо — спрян е",
             "Това не е ключ за лампа — моля, не го изключвайте",
-            "Ако водата изстине: проверете дали таблото е включено",
-            "След включване водата се затопля за около 20 минути"] },
+            "Водата е студена и свети синьо? Натиснете дисплея — светва червено и водата се затопля за около 20 минути"] },
           en: { t: "Hot water", steps: [
-            "The water heater has a switch panel on the 2nd floor, left of the bathroom door",
+            "The water heater panel is on the 2nd floor — left of the bathroom door",
+            "Red light — the heater is on. Blue light — it is off",
             "It is not a light switch — please leave it on",
-            "If the water goes cold, check that the panel is on",
-            "After switching on, the water is hot again in about 20 minutes"] } },
+            "Cold water and a blue light? Press the display — it turns red and the water is hot again in about 20 minutes"] } },
+        { tile: "warn", ic: "drop", img: "img/boyler.jpg",
+          bg: { t: "Няма топла вода?", s: "Няма топла вода?", steps: [
+            "Таблото на бойлера е на 2-ри етаж — вляво от вратата на банята",
+            "Свети синьо? Натиснете дисплея — светва червено",
+            "Водата ще е топла след около 20 минути",
+            "Пак е студена? Пишете на Ники"] },
+          en: { t: "No hot water?", s: "No hot water?", steps: [
+            "The water heater panel is on the 2nd floor — left of the bathroom door",
+            "Blue light? Press the display — it turns red",
+            "The water will be hot in about 20 minutes",
+            "Still cold? Message Nicky"] } },
+        { tile: "icon", ic: "bulb", img: "img/osvetlenie-stalbi.jpg", /* 08.12 IMG_3268/3269: бутоните под стълбите до алармата */
+          bg: { t: "Осветление", steps: [
+            "Лампите на стълбището: трите бутона под стълбите — вляво от панела на алармата",
+            "Всеки бутон пуска и спира една от трите лампи",
+            "Осветлението на двора се пуска само, автоматично",
+            "Искате тъмно, за да гледате звездите? Пишете на Ники — ще го спрем"] },
+          en: { t: "Lights", steps: [
+            "Staircase lamps: the three buttons under the stairs — left of the alarm panel",
+            "Each button switches one of the three lamps on and off",
+            "The garden lights switch on automatically",
+            "Want darkness to watch the stars? Message Nicky — we turn them off"] } },
         { ic: "tv", img: "img/07-hol-trapezaria.jpg", /* №25 */
           bg: { t: "Телевизия в дневната", steps: [
             "Каналите са в приложенията на телевизора — над 100 канала в A1",
@@ -137,15 +161,19 @@ window.MEZ_DATA = {
             note: "Please use the armchairs and extra linen only when there are more guests." } },
         { ic: "washer", img: null, /* №32 */
           bg: { t: "Пералня и сушилня", s: "Пералня", steps: [
-            "Пералнята е за вас — прахът за пране е до нея",
+            "На 2-ри етаж — до вратата на банята",
+            "Прахът за пране е долу в гардероба вляво от пералнята",
             "Препоръчваме пране на 60 °C",
-            "Сушилнята: преди пускане проверете резервоара за вода да не е пълен, а след това го изпразнете"],
-            warn: "Задължително: центрофуга най-много 800 оборота." },
+            "Сушилнята: изпразвайте резервоара за вода след всяко сушене"],
+            warn: "Задължително: центрофуга най-много 800 оборота.",
+            ask: "Моля, не пускайте пералнята и сушилнята едновременно. Първо изперете, после преместете дрехите в сушилнята." },
           en: { t: "Washer and dryer", s: "Laundry", steps: [
-            "Feel free to use the washing machine — detergent is next to it",
+            "On the 2nd floor — next to the bathroom door",
+            "Detergent is in the bottom of the wardrobe to the left of the washer",
             "We recommend washing at 60 °C",
-            "Dryer: check the water tank is not full before you start, and empty it afterwards"],
-            warn: "A must: spin speed 800 rpm maximum." } }
+            "Dryer: empty the water tank after every use"],
+            warn: "A must: spin speed 800 rpm maximum.",
+            ask: "Please do not run the washer and the dryer at the same time. Wash first, then move the clothes to the dryer." } }
       ]
     },
 
@@ -164,13 +192,13 @@ window.MEZ_DATA = {
             "Left — one or two short coffees, right — one or two long ones",
             "Coffee beans are on us — in the bottom drawer left of the oven",
             "Pour beans into the container on top. Do not turn the round knob"] } },
-        { ic: "coffee", clip: "video/kafe-miga.mp4", video: "qr/video-kafe-miga.svg", img: "img/kafemashina.jpg",
-          bg: { t: "Кафемашината мига?", s: "Мига?", steps: [
+        { tile: "warn", ic: "coffee", clip: "video/kafe-miga.mp4", video: "qr/video-kafe-miga.svg", img: "img/kafemashina.jpg",
+          bg: { t: "Кафемашината мига?", s: "Кафемашината не работи?", steps: [
             "Издърпайте тавичката с контейнера и изхвърлете утайката",
             "Изпразвайте я винаги, когато вадите тавичката — дори да е почти празна",
             "Още мига? Напълнете резервоара отдясно с вода до MAX",
             "Не помага? Изключете я от контакта за минута или пишете на Ники"] },
-          en: { t: "Coffee machine flashing?", s: "Flashing?", steps: [
+          en: { t: "Coffee machine flashing?", s: "Coffee machine not working?", steps: [
             "Pull out the drip tray with the container and empty the grounds",
             "Empty it every time you pull out the tray — even if it is almost empty",
             "Still flashing? Fill the water tank on the right up to MAX",
@@ -187,11 +215,13 @@ window.MEZ_DATA = {
             "Сол, захар, олио, гъби, парцали и салфетки — в кухнята",
             "Таблетки за съдомиялната — в кухненския шкаф",
             "Големи чували за боклук — до пералнята",
+            "Прахосмукачката — в шкафа под стълбите",
             "Може да пуснете съдомиялната и на тръгване"] },
           en: { t: "What the kitchen has", steps: [
             "Salt, sugar, oil, sponges, cloths and napkins — in the kitchen",
             "Dishwasher tablets — in the kitchen cupboard",
             "Large rubbish bags — next to the washing machine",
+            "The vacuum cleaner — in the cupboard under the stairs",
             "You can start the dishwasher when you leave"] } }
       ]
     },
@@ -223,19 +253,19 @@ window.MEZ_DATA = {
             "The sun button — the lights",
             "The arrows — your preferred temperature; the hot tub keeps it and is always warm"],
             ask: "Please do not press the buttons crossed out in red — they are for special settings." } },
-        { ic: "sauna", img: "img/05-sauna.jpg", /* №36 видео сауната */
+        { ic: "sauna", thumb: "img/05-sauna.jpg", img: "img/sauna-tablo.jpg", /* 08.12 IMG_3271/3273: таблото Harvia вдясно от вратата */
           bg: { t: "Финландска сауна", s: "Сауна", big: "75 °C", steps: [
-            "Таблото е вляво от вратата: единият бутон включва сауната, другият — светлината",
-            "Загрява бързо — за около 40 минути",
-            "Температурата се регулира със стрелките на таблото — препоръчваме около 75 °C",
-            "Осветлението на сауната е добре да остане включено",
+            "Таблото е вдясно от вратата на сауната",
+            "Бутон 1 включва и изключва сауната, бутон 2 — осветлението",
+            "Сауната тръгва на 75 °C — препоръчваме я. Друга температура: бутоните − и +",
+            "Горе (3) се вижда температурата в момента. Загрява за около 40 минути",
             "Без обувки и джапанки вътре, седнете на суха кърпа"],
             ask: "Моля, изключвайте сауната след всяко ползване." },
           en: { t: "Finnish sauna", big: "75 °C", steps: [
-            "The panel is left of the door: one button turns on the sauna, the other the light",
-            "It heats up quickly — in about 40 minutes",
-            "Set the temperature with the arrows on the panel — we recommend about 75 °C",
-            "It is best to leave the sauna light on",
+            "The panel is to the right of the sauna door",
+            "Button 1 turns the sauna on and off, button 2 — the light",
+            "The sauna starts at 75 °C — our recommendation. Another temperature: the − and + buttons",
+            "At the top (3) you see the current temperature. It heats up in about 40 minutes",
             "No shoes or flip-flops inside, sit on a dry towel"],
             ask: "Please switch the sauna off after every use." } },
         { ic: "star", img: "img/dzhakuzi-vecher.jpg",
@@ -294,13 +324,6 @@ window.MEZ_DATA = {
             "Veranda sofa — the cushions are under the balcony, next to the veranda",
             "Barbecue chairs — the seat pads are in the black chests by the barbecue",
             "Sun loungers — the pads are in the black chest where the loungers are kept"] } },
-        { ic: "bulb", img: "img/dzhakuzi-vecher.jpg", /* №42 ключовете */
-          bg: { t: "Осветление на двора", s: "Осветление", steps: [
-            "Дежурното осветление на двора се пуска само, автоматично",
-            "Искате тъмно, за да гледате звездите? Пишете на Ники — ще го спрем"] },
-          en: { t: "Garden lights", s: "Lights", steps: [
-            "The garden lights switch on automatically",
-            "Want darkness to watch the stars? Message Nicky — we turn them off"] } },
         { ic: "snow", img: null, /* №43 */
           bg: { t: "Зима и сняг", s: "Сняг", steps: [
             "През зимата може да навали сняг през нощта",
@@ -376,41 +399,47 @@ window.MEZ_DATA = {
     },
 
     help: {
-      title: { bg: "Помощ", en: "Help" },
+      title: { bg: "Аварии", en: "Emergencies" },
       kicker: { bg: "Ако нещо не работи", en: "If something does not work" },
       items: [
         { ic: "phone", kind: "contact",
           bg: { t: "Пишете на Ники", steps: [] },
           en: { t: "Message Nicky", steps: [] } },
-        { ic: "drop", img: null,
-          bg: { t: "Няма топла вода", steps: [
-            "Таблото на бойлера: 2-ри етаж, вляво от вратата на банята",
-            "Включете го, ако е изключено",
-            "Водата ще е топла след около 20 минути",
-            "Пак е студена? Пишете на Ники"] },
-          en: { t: "No hot water", steps: [
-            "Water heater panel: 2nd floor, left of the bathroom door",
-            "Switch it on if it is off",
-            "The water will be hot in about 20 minutes",
-            "Still cold? Message Nicky"] } },
-        { ic: "bolt", img: null, /* №6–7 главното табло */
-          bg: { t: "Спря токът", steps: [
-            "Ако е в цялото село — изчакайте, обикновено е за кратко",
-            "Само в къщата? Проверете главното табло за паднал предпазител",
-            "След спиране на тока бойлерът и джакузито може да останат изключени — пишете на Ники"] },
-          en: { t: "Power cut", steps: [
-            "If the whole village is dark — wait, it is usually short",
-            "Only the house? Check the main panel for a tripped switch",
-            "After a power cut the water heater and hot tub may stay off — message Nicky"] } },
-        { ic: "leak", img: null, /* №9–10 крановете */
-          bg: { t: "Тече вода", steps: [
-            "Затворете малкото кранче под мивката или тоалетната",
-            "Не спира? Затворете главния кран на водата",
-            "Обадете се веднага на Ники"] },
-          en: { t: "Water leak", steps: [
-            "Close the small valve under the sink or toilet",
-            "Still leaking? Close the main water valve",
-            "Call Nicky straight away"] } },
+        { tile: "icon", ic: "leak", img: "img/spirane-voda.jpg", /* 07.12 снимки IMG_3212–3219: крановете зад чекмеджето под мивката */
+          bg: { t: "Теч? Спрете водата", s: "Тече вода в кухнята", steps: [
+            "Отворете чекмеджето под мивката",
+            "Хванете го с двете ръце отстрани, издърпайте го докрай и го повдигнете нагоре — така излиза",
+            "Отзад вляво са двата крана — червеният е за топлата вода, синият за студената",
+            "Завъртете двете дръжки напреки на тръбата — водата спира. После пишете на Ники"] },
+          en: { t: "Leak? Shut off the water", s: "Kitchen leak", steps: [
+            "Open the drawer under the sink",
+            "Hold it with both hands at the sides, pull it all the way out, then lift it up — it comes out",
+            "At the back on the left are the two valves — red for hot water, blue for cold",
+            "Turn both handles across the pipe — the water stops. Then message Nicky"] } },
+        { tile: "icon", ic: "leak", img: "img/kran-peralnya.jpg", /* 08.12 снимки IMG_3250/3253/3254 */
+          bg: { t: "Тече вода при пералнята?", s: "Тече вода при пералнята", steps: [
+            "Пералнята и сушилнята са на 2-ри етаж — до вратата на банята",
+            "Кранът е зад тях — отдясно, в процепа между пералнята и сушилнята",
+            "Завъртете дръжката напреки на тръбата — водата спира",
+            "После пишете на Ники"] },
+          en: { t: "Leak at the washing machine?", s: "Leak at the washer", steps: [
+            "The washer and dryer are on the 2nd floor — next to the bathroom door",
+            "The valve is behind them — on the right, in the gap between the washer and the dryer",
+            "Turn the handle across the pipe — the water stops",
+            "Then message Nicky"] } },
+        { tile: "icon", ic: "bolt", img: "img/tablo-tok.jpg", /* 08.12 снимки IMG_3264–3266: главното табло в дневната */
+          bg: { t: "Няма ток? Проверете таблото", s: "Няма ток?", steps: [
+            "Няма ток в цялото село? Изчакайте — обикновено е за кратко",
+            "Само в къщата? Таблото е в дневната — вляво от входната врата, над дивана",
+            "Отворете капака — всички прекъсвачи трябва да са нагоре",
+            "Има ли някой надолу? Вдигнете го нагоре — токът се връща",
+            "Пада пак веднага? Изключете уреда, пуснат последен, и пишете на Ники"] },
+          en: { t: "No power? Check the fuse box", s: "No power?", steps: [
+            "No power in the whole village? Wait — it is usually short",
+            "Only the house? The fuse box is in the living room — left of the front door, above the sofa",
+            "Open the cover — all switches should be up",
+            "Is one of them down? Push it back up — the power comes back",
+            "Trips again straight away? Unplug the last appliance and message Nicky"] } },
         { ic: "tubx", img: null,
           bg: { t: "Джакузито не грее", steps: [
             "Не пипайте таблото и кабелите",

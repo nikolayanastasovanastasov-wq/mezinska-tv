@@ -146,8 +146,9 @@
   function cardHtml(sid, it, i) {
     var c = it[lang], sub = it.dist ? it.dist + ' ' + T(it.unit) : (c.big || '');
     if (it.kind === 'weather' && weather && weather.current) sub = Math.round(weather.current.temperature_2m) + '°';
-    return '<div class="gc focusable' + (it.img ? ' ph' : ' pg') + (it.kind ? ' k-' + it.kind : '') + '" data-act="card" data-s="' + sid + '" data-i="' + i + '">' +
-      (it.img ? '<div class="gi" style="background-image:url(\'' + it.img + '\')"></div>' : '<div class="gp">' + pic(it.ic) + '</div>') +
+    var tim = it.thumb || it.img, tp = tim && !it.tile;  // tile → в менюто иконка; thumb → друга снимка в менюто
+    return '<div class="gc focusable' + (tp ? ' ph' : ' pg') + (it.kind ? ' k-' + it.kind : '') + (it.tile === 'red' || it.tile === 'warn' ? ' t-' + it.tile : '') + '" data-act="card" data-s="' + sid + '" data-i="' + i + '">' +
+      (tp ? '<div class="gi" style="background-image:url(\'' + tim + '\')"></div>' : '<div class="gp">' + pic(it.ic) + '</div>') +
       '<div class="gs"></div><div class="gic">' + pic(it.ic) + '</div>' + (it.flag ? '<div class="flag">' + (lang === 'bg' ? 'Важно' : 'Important') + '</div>' : '') +
       '<div class="gt">' + esc(c.s || c.t) + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div></div>';
   }
@@ -282,13 +283,14 @@
       var S = D.sections[view];
       if (!detailOpen) {
         h += head(view);
-        h += '<div class="grid fade-in n' + S.items.length + (S.items.length > 8 ? ' many' : '') + (view === 'help' ? ' help' : '') + '">';
+        h += '<div class="grid fade-in n' + S.items.length + (S.items.length > 8 ? ' many' : '') + (S.items.length > 10 ? ' many6' : '') + (view === 'help' ? ' help' : '') + '">';
         S.items.forEach(function (it, i) {
           var c = it[lang], sub = it.dist ? it.dist + ' ' + T(it.unit) : (c.big || '');
           if (it.kind === 'weather' && weather && weather.current) sub = Math.round(weather.current.temperature_2m) + '°';
-          h += '<div class="gc focusable' + (it.img ? ' ph' : ' pg') + (it.kind ? ' k-' + it.kind : '') + '" data-act="card" data-i="' + i + '">' +
-            (it.img ? '<div class="gi" style="background-image:url(\'' + it.img + '\')"></div>' : '<div class="gp">' + pic(it.ic) + '</div>') +
-            '<div class="gs"></div><div class="gic">' + pic(it.ic) + '</div>' +
+          var tim = it.thumb || it.img, tp = tim && !it.tile;
+          h += '<div class="gc focusable' + (tp ? ' ph' : ' pg') + (it.kind ? ' k-' + it.kind : '') + (it.tile === 'red' || it.tile === 'warn' ? ' t-' + it.tile : '') + '" data-act="card" data-i="' + i + '">' +
+            (tp ? '<div class="gi" style="background-image:url(\'' + tim + '\')"></div>' : '<div class="gp">' + pic(it.ic) + '</div>') +
+            '<div class="gs"></div><div class="gic">' + pic(it.ic) + '</div>' + (it.flag ? '<div class="flag">' + (lang === 'bg' ? 'Важно' : 'Important') + '</div>' : '') +
             '<div class="gt">' + esc(c.s || c.t) + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div></div>';
         });
         h += '</div>';
