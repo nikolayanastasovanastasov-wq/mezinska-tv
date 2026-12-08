@@ -580,7 +580,7 @@ window.MEZ_DATA = {
 
   // Фон за всеки раздел
   backgrounds: {
-    home: "img/DJI_0886.jpg", house: "img/06-hol-kamina.jpg", spa: "img/DJI_0886.jpg",
+    home: "img/vecher-hd.jpg", house: "img/06-hol-kamina.jpg", spa: "img/dzhakuzi-vecher.jpg",
     kitchen: "img/10-kuhnya.jpg", yard: "img/13-veranda.jpg", around: "img/DJI_0870.jpg", weather: "img/veranda-zalez.jpg", help: "img/08-spalnya.jpg",
     info: "img/07-hol-trapezaria.jpg", again: "img/vecher-hd.jpg"
   },
