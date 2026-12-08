@@ -42,6 +42,26 @@ window.MEZ_DATA = {
       title: { bg: "Къщата", en: "The house" },
       kicker: { bg: "Как работи всичко", en: "How everything works" },
       items: [
+        { ic: "sofa", img: null, /* №28 видео разтягане — TODO: как се разтяга */
+          bg: { t: "Разтегателен диван", s: "Диван легло", steps: [
+            "Диванът в дневната се разтяга за още двама гости",
+            "Спално бельо, хавлии и халати за тях — в двете ракли под дивана",
+            "Във всяка ракла — комплект за един човек"],
+            note: "Моля ви, разтягайте дивана само когато сте повече гости." },
+          en: { t: "Sofa bed", steps: [
+            "The living-room sofa opens into a bed for two more guests",
+            "Linen, towels and robes for them — in the two chests under the sofa",
+            "Each chest holds a set for one person"],
+            note: "Please open the sofa bed only when there are more guests." } },
+        { ic: "armchair", img: null, /* №30 видео фотьойла — TODO: как се разтяга */
+          bg: { t: "Разтегателни фотьойли", s: "Фотьойл легло", steps: [
+            "В спалните има фотьойли, които стават на легло",
+            "Завивки, чаршафи, хавлии и халати за тях — в гардероба над пералнята и сушилнята"],
+            note: "Моля ви, ползвайте фотьойлите и допълнителното бельо само когато сте повече гости." },
+          en: { t: "Pull-out armchairs", s: "Armchair bed", steps: [
+            "The bedrooms have armchairs that turn into beds",
+            "Blankets, sheets, towels and robes for them — in the cupboard above the washer and dryer"],
+            note: "Please use the armchairs and extra linen only when there are more guests." } },
         { ic: "wifi", img: null, wifiQr: true, /* №15 рутерът */
           bg: { t: "Wi‑Fi и интернет", s: "Wi‑Fi", steps: [
             "Мрежа: A1_4283 · Парола: 4C6ACD2562",
@@ -92,12 +112,12 @@ window.MEZ_DATA = {
             "Still cold? Message Nicky"] } },
         { tile: "icon", ic: "bulb", img: "img/osvetlenie-stalbi.jpg", /* 08.12 IMG_3268/3269: бутоните под стълбите до алармата */
           bg: { t: "Осветление", steps: [
-            "Лампите на стълбището: трите бутона под стълбите — вляво от панела на алармата",
+            "Лампите на стълбището: трите бутона под стълбите — над панела на алармата",
             "Всеки бутон пуска и спира една от трите лампи",
             "Осветлението на двора се пуска само, автоматично",
             "Искате тъмно, за да гледате звездите? Пишете на Ники — ще го спрем"] },
           en: { t: "Lights", steps: [
-            "Staircase lamps: the three buttons under the stairs — left of the alarm panel",
+            "Staircase lamps: the three buttons under the stairs — above the alarm panel",
             "Each button switches one of the three lamps on and off",
             "The garden lights switch on automatically",
             "Want darkness to watch the stars? Message Nicky — we turn them off"] } },
@@ -139,26 +159,6 @@ window.MEZ_DATA = {
             "Two separate bedrooms with double beds",
             "Pull-out armchairs in the bedrooms",
             "A sofa bed in the living room on the ground floor"] } },
-        { ic: "sofa", img: null, /* №28 видео разтягане — TODO: как се разтяга */
-          bg: { t: "Разтегателен диван", s: "Диван легло", steps: [
-            "Диванът в дневната се разтяга за още двама гости",
-            "Спално бельо, хавлии и халати за тях — в двете ракли под дивана",
-            "Във всяка ракла — комплект за един човек"],
-            note: "Моля ви, разтягайте дивана само когато сте повече гости." },
-          en: { t: "Sofa bed", steps: [
-            "The living-room sofa opens into a bed for two more guests",
-            "Linen, towels and robes for them — in the two chests under the sofa",
-            "Each chest holds a set for one person"],
-            note: "Please open the sofa bed only when there are more guests." } },
-        { ic: "armchair", img: null, /* №30 видео фотьойла — TODO: как се разтяга */
-          bg: { t: "Разтегателни фотьойли", s: "Фотьойл легло", steps: [
-            "В спалните има фотьойли, които стават на легло",
-            "Завивки, чаршафи, хавлии и халати за тях — в гардероба над пералнята и сушилнята"],
-            note: "Моля ви, ползвайте фотьойлите и допълнителното бельо само когато сте повече гости." },
-          en: { t: "Pull-out armchairs", s: "Armchair bed", steps: [
-            "The bedrooms have armchairs that turn into beds",
-            "Blankets, sheets, towels and robes for them — in the cupboard above the washer and dryer"],
-            note: "Please use the armchairs and extra linen only when there are more guests." } },
         { ic: "washer", img: null, /* №32 */
           bg: { t: "Пералня и сушилня", s: "Пералня", steps: [
             "На 2-ри етаж — до вратата на банята",
@@ -257,7 +257,7 @@ window.MEZ_DATA = {
       title: { bg: "Спа", en: "Spa" },
       kicker: { bg: "Джакузи и сауна", en: "Hot tub and sauna" },
       items: [
-        { flag: true, ic: "cover", clip: "video/pokrivalo.mp4", video: "qr/video-cover.svg", img: "img/12-dvor-dzhakuzi.jpg", /* №35 видео покривалото: youtu.be/YfN-lQ4TfXY */
+        { flag: true, ic: "cover", clip: "video/pokrivalo.mp4", video: "qr/video-cover.svg", img: "img/dzhakuzi-vecher.jpg", /* №35 видео покривалото: youtu.be/YfN-lQ4TfXY */
           bg: { t: "Как да отворите джакузито", s: "Отваряне на джакузи", steps: [
             "Повдигнете покривалото и го сгънете на две",
             "Натиснете стойката с крак, повдигнете с ръка и го оставете изправено на стойката",
@@ -296,13 +296,17 @@ window.MEZ_DATA = {
             "At the top (3) you see the current temperature. It heats up in about 40 minutes",
             "No shoes or flip-flops inside, sit on a dry towel"],
             ask: "Please switch the sauna off after every use." } },
-        { ic: "star", img: "img/dzhakuzi-vecher.jpg",
+        { ic: "star", img: "img/03-dzhakuzi-zima.jpg", /* 08.12 Николай: зимната снимка */
           bg: { t: "Жокер от Ники", steps: [
-            "Джакузито нощем, под звездите — най-хубавото във вилата",
+            "Най-хубаво е в студените дни — колкото по-студено е навън, толкова по-приятно е в джакузито",
+            "Водата е около 40 °C, каквото и да е времето навън",
+            "Нощем, под звездите, е страхотно — най-хубавото във вилата",
             "Децата — винаги с възрастен до джакузито",
             "Пийте вода — топлата вода и сауната обезводняват"] },
           en: { t: "Nicky’s tip", steps: [
-            "The hot tub at night, under the stars — the best thing here",
+            "It is best on cold days — the colder it is outside, the better it feels in the hot tub",
+            "The water is about 40 °C, whatever the weather outside",
+            "At night, under the stars, it is amazing — the best thing here",
             "Children — always with an adult near the hot tub",
             "Drink water — hot water and the sauna dehydrate you"] } }
       ]
@@ -330,12 +334,14 @@ window.MEZ_DATA = {
             "Дистанционните са на стената до телевизора и камината — всяко е за една тента",
             "Стрелката нагоре отваря, надолу прибира, точката спира",
             "Бутонът с крушката пали и гаси светлините на тентата",
-            "При дъжд, сняг или силен вятър — приберете ги. И след ползване"] },
+            "При дъжд, сняг или силен вятър — приберете ги. И след ползване"],
+            warn: "Когато на покрива има сняг, не разпъвайте тентите — снегът може да се плъзне върху тях и да ги счупи." },
           en: { t: "Veranda awnings", s: "Awnings", steps: [
             "The remotes are on the wall by the TV and fireplace — one per awning",
             "Up arrow opens, down arrow closes, the dot stops",
             "The bulb button turns the awning lights on and off",
-            "In rain, snow or strong wind — close them. And after use"] } },
+            "In rain, snow or strong wind — close them. And after use"],
+            warn: "When there is snow on the roof, do not open the awnings — the snow can slide onto them and break them." } },
         { ic: "umbrella", img: "img/12-dvor-dzhakuzi.jpg", /* №41 чадърът */
           bg: { t: "Чадърът в двора", s: "Чадър", steps: [
             "Отваряйте и затваряйте чадъра внимателно",
@@ -352,7 +358,7 @@ window.MEZ_DATA = {
             "Veranda sofa — the cushions are under the balcony, next to the veranda",
             "Barbecue chairs — the seat pads are in the black chests by the barbecue",
             "Sun loungers — the pads are in the black chest where the loungers are kept"] } },
-        { ic: "snow", img: null, /* №43 */
+        { ic: "snow", img: "img/zima-sneg.jpg", /* №43 — 08.12 снимка от Николай */
           bg: { t: "Зима и сняг", s: "Сняг", steps: [
             "През зимата може да навали сняг през нощта",
             "Лопати за сняг има на всички площадки",
@@ -518,11 +524,22 @@ window.MEZ_DATA = {
           bg: { t: "Настаняване и освобождаване", s: "Часовете", big: "15:00 · 11:00", steps: [
             "Настаняване след 15:00",
             "Освобождаване до 11:00 — за да подготвим вилата за следващите гости",
-            "По-рано или по-късно? Ако е свободно, Ники ще ви каже предварително"] },
+            "По-рано или по-късно? Възможно е, ако няма резервация след вас — срещу доплащане и след уговорка с Ники"] },
           en: { t: "Check-in and check-out", s: "Times", big: "15:00 · 11:00", steps: [
             "Check-in from 15:00",
             "Check-out by 11:00 — so we can prepare the villa for the next guests",
-            "Earlier or later? If the house is free, Nicky will let you know"] } },
+            "Earlier or later? Possible if there is no booking after you — for an extra charge, agreed with Nicky in advance"] } },
+        { ic: "info", img: null, /* 08.12 от сайта: Правила на къщата */
+          bg: { t: "Правила на къщата", s: "Правила", steps: [
+            "Без домашни любимци",
+            "Пушенето е разрешено само на верандите и в двора — вътре има датчици за дим",
+            "Децата — винаги под надзор край джакузито, стълбите и верандите",
+            "Камерите са само в двора, за охрана. Вътре няма камери"] },
+          en: { t: "House rules", s: "Rules", steps: [
+            "No pets",
+            "Smoking only on the verandas and in the garden — there are smoke detectors inside",
+            "Children — always supervised near the hot tub, stairs and verandas",
+            "Cameras are only in the garden, for security. There are none inside"] } },
         { ic: "car", img: "img/parking.jpg", /* 08.12: 1 = под къщата IMG_7173, 2 = дронът от instr3, 3 = пред къщата на улицата IMG_3707 */
           bg: { t: "Паркиране", steps: [
             "Паркирайте под къщата — на около 10 метра от вилата, така багажът лесно се пренася на ръка (снимка 1)",
@@ -545,21 +562,21 @@ window.MEZ_DATA = {
           bg: { t: "Преди да тръгнете", big: "11:00", steps: [
             "Поставете покривалото на джакузито",
             "Приберете тентите и възглавниците, затворете газта на барбекюто",
-            "Изгасете лампите; може да пуснете съдомиялната",
+            "Може да пуснете съдомиялната на тръгване",
             "Заключете и върнете ключа в кутията",
-            "Искате да останете по-дълго? Питайте Ники — ако няма гости след вас, става"] },
+            "Искате да останете по-дълго? Възможно е, ако няма резервация след вас — срещу доплащане, след уговорка с Ники"] },
           en: { t: "Before you leave", big: "11:00", steps: [
             "Put the cover on the hot tub",
             "Close the awnings, bring in the cushions, close the barbecue gas",
-            "Switch off the lights; you can start the dishwasher",
+            "You can start the dishwasher as you leave",
             "Lock up and put the key back in the key box",
-            "Want to stay longer? Ask Nicky — if no one is arriving, it is fine"] } }
+            "Want to stay longer? Possible if there is no booking after you — for an extra charge, agreed with Nicky"] } }
       ]
     }
   },
 
   // Режим „камина“ — снимки, които се сменят, когато никой не ползва дистанционното
-  idleImages: ["img/06-hol-kamina.jpg", "img/dzhakuzi-vecher.jpg", "img/vecher-hd.jpg", "img/03-dzhakuzi-zima.jpg", "img/05-sauna.jpg", "img/07-hol-trapezaria.jpg"],
+  idleImages: ["img/DJI_0886.jpg", "img/03-dzhakuzi-zima.jpg", "img/05-sauna.jpg", "img/08-spalnya.jpg", "img/10-kuhnya.jpg"],
 
   // Фон за всеки раздел
   backgrounds: {
