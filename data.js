@@ -30,10 +30,10 @@ window.MEZ_DATA = {
     { id: "spa",     img: "img/dzhakuzi-vecher.jpg",    bg: "Спа",       en: "Spa",       icon: "spa" },
     { id: "yard",    img: "img/13-veranda.jpg",         bg: "Двор",      en: "Garden",    icon: "grill" },
     { id: "house",   img: "img/06-hol-kamina.jpg",      bg: "Къщата",    en: "House",     icon: "home" },
-    { id: "info",    img: "img/07-hol-trapezaria.jpg",  bg: "Важно",     en: "Info",      icon: "info" },
     { id: "kitchen", img: "img/10-kuhnya.jpg",          bg: "Кухня",     en: "Kitchen",   icon: "coffee" },
     { id: "help",                                       bg: "Аварии",    en: "Emergencies", icon: "help" },
     { id: "around",  img: "img/DJI_0870.jpg",           bg: "Наоколо",   en: "Around",    icon: "pin" },
+    { id: "info",    img: "img/07-hol-trapezaria.jpg",  bg: "Важно",     en: "Info",      icon: "info" },
     { id: "again",   img: "img/vecher-hd.jpg",          bg: "Елате пак", en: "Come back", icon: "heart" }
   ],
 
@@ -203,6 +203,21 @@ window.MEZ_DATA = {
             "Empty it every time you pull out the tray — even if it is almost empty",
             "Still flashing? Fill the water tank on the right up to MAX",
             "Still not working? Unplug it for a minute or message Nicky"] } },
+        { tile: "warn", ic: "coffee", clip: "video/kafe-triagalnik.mp4", img: "img/kafe-shtipka.jpg", /* 08.12 IMG_3287 + видео 06 (clip: след „идеално“) */
+          bg: { t: "Червен триъгълник?", s: "Червен триъгълник", steps: [
+            "Изключете кафемашината от контакта за минута и я включете пак",
+            "Не помага? Изключете я от бутона и извадете резервоара за вода",
+            "Отворете капака отстрани, стиснете двата червени бутона и извадете частта бавно",
+            "Измийте я под чешмата — само с вода, без препарат",
+            "Върнете я и натиснете PUSH, докато щракне. Затворете капака и върнете резервоара"],
+            warn: "Не излиза? Стиснете с пръсти сивата щипка вдясно (снимката). Не дърпайте насила — ако пак не става, пишете на Ники." },
+          en: { t: "Red triangle?", s: "Red triangle", steps: [
+            "Unplug the coffee machine for a minute, then plug it back in",
+            "Still on? Switch it off with the button and take out the water tank",
+            "Open the side door, squeeze both red buttons and slide the unit out slowly",
+            "Rinse it under the tap — water only, no detergent",
+            "Put it back and press PUSH until it clicks. Close the door and put the tank back"],
+            warn: "Stuck? Pinch the grey clip on the right (see photo). Never force it — if it still won't come out, message Nicky." } },
         { ic: "drop", img: "img/10-kuhnya.jpg",
           bg: { t: "Вода за пиене", steps: [
             "Чешмяната вода в Широка лъка е чудесна — няма нужда да купувате",
@@ -210,6 +225,19 @@ window.MEZ_DATA = {
           en: { t: "Drinking water", steps: [
             "Tap water in Shiroka Laka is excellent — no need to buy any",
             "Sparkling mineral water — from the spring in Mihalkovo, on the way"] } },
+        { ic: "washer", img: "img/sadomialna.jpg", /* 08.12 IMG_3297: бутоните отгоре на вратата */
+          bg: { t: "Съдомиялната", s: "Съдомиялна", steps: [
+            "Отворете вратата — бутоните са отгоре, на ръба на вратата",
+            "Бутон 1 — включване",
+            "Бутон 2 — изберете програма; избраната светва в синьо (3)",
+            "Затворете вратата — съдомиялната тръгва сама"],
+            note: "Съвет: сложете таблетката направо вътре в съдомиялната, а не в отделението за таблетка — така съдовете се измиват по-добре." },
+          en: { t: "Dishwasher", steps: [
+            "Open the door — the buttons are on top, on the edge of the door",
+            "Button 1 — power on",
+            "Button 2 — choose a programme; the selected one lights up blue (3)",
+            "Close the door — the dishwasher starts by itself"],
+            note: "Tip: put the tablet straight inside the dishwasher, not in the tablet compartment — the dishes come out cleaner." } },
         { ic: "pantry", img: null, /* №20 съдомиялна, №21 шкафът с продуктите, №31 гардеробът */
           bg: { t: "Какво има в кухнята", s: "Какво има", steps: [
             "Сол, захар, олио, гъби, парцали и салфетки — в кухнята",
@@ -495,15 +523,15 @@ window.MEZ_DATA = {
             "Check-in from 15:00",
             "Check-out by 11:00 — so we can prepare the villa for the next guests",
             "Earlier or later? If the house is free, Nicky will let you know"] } },
-        { ic: "car", img: "img/instr3.jpg", /* №1 паркирането */
+        { ic: "car", img: "img/parking.jpg", /* 08.12: 1 = под къщата IMG_7173, 2 = дронът от instr3, 3 = пред къщата на улицата IMG_3707 */
           bg: { t: "Паркиране", steps: [
-            "На тротоара до калдъръмената улица под къщата",
-            "В Широка лъка паркирането на тротоара е разрешено",
-            "До вилата са около 10 метра пеша"] },
+            "Паркирайте под къщата — на около 10 метра от вилата, така багажът лесно се пренася на ръка (снимка 1)",
+            "Може на самия тротоар, успоредно на пътя, или с колата качена на калдъръмената улица — и в двата случая не пречите на никого (снимка 2)",
+            "Няма място? Паркирайте на разклона точно преди къщата — на малкия площад, там също е добре (снимка 3)"] },
           en: { t: "Parking", steps: [
-            "On the pavement by the cobbled lane below the house",
-            "In Shiroka Laka parking on the pavement is allowed",
-            "The villa is about 10 metres on foot"] } },
+            "Park below the house — about 10 metres from the villa, so luggage is easy to carry by hand (photo 1)",
+            "You can park on the pavement, parallel to the road, or with the car up on the cobbled lane — either way you do not block anyone (photo 2)",
+            "No space? Park at the turn just before the house — on the small square, that is fine too (photo 3)"] } },
         { ic: "trash", img: null, /* №22 кошчетата */
           bg: { t: "Боклукът", steps: [
             "Контейнерът е долу, на улицата",
