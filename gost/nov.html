@@ -87,7 +87,10 @@ function range(a, d) {
 try {
   var hm = location.hash.match(/c=(\d+)/); // линк за Николай: nov.html#c=КОД → запомня кода на това устройство, без да е във файла
   if (hm) { localStorage.setItem('mez-code', hm[1]); history.replaceState(null, '', location.pathname); }
-  var mc = localStorage.getItem('mez-code'); if (mc) $('c').value = mc;
+  var DEF = '4156'; // кодът на кутията по подразбиране (решение на Николай 10.12.2026: да е вграден)
+  var mc = localStorage.getItem('mez-code');
+  if (!mc || mc.length < DEF.length) { mc = DEF; localStorage.setItem('mez-code', mc); }
+  $('c').value = mc;
 } catch (e) {}
 $('c').addEventListener('input', function () { try { localStorage.setItem('mez-code', this.value.trim()); } catch (e) {} });
 var t0 = new Date(); $('a').min = t0.toISOString().slice(0, 10);
