@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c111c">
+<title>Spa Villa Mezinska</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--night:#0c111c;--navy:#1c2752;--navy2:#121a3a;--gold:#d8b46a;--gold2:#e6c47f;--cream:#f4ecdc;--muted:rgba(244,236,220,.74);--line:rgba(216,180,106,.25);--red:#c0503f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--night);color:var(--cream);font-family:'Jost',system-ui,sans-serif;font-weight:400;font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.f{font-family:'Forum',serif;letter-spacing:.06em}
+.k{font-size:13.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+
+/* шапка */
+.hero{position:relative;min-height:min(78vh,640px);display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px 34px;
+  background:linear-gradient(180deg,rgba(12,17,28,.7) 0%,rgba(12,17,28,.1) 22%,rgba(12,17,28,.15) 35%,rgba(12,17,28,.92) 88%,var(--night) 100%),url(../img/vecher-hd.jpg) center/cover}
+.brand{position:absolute;top:calc(18px + env(safe-area-inset-top));left:22px;font-family:'Forum',serif;font-size:15px;letter-spacing:.32em;color:var(--gold2);text-shadow:0 1px 10px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.8)}
+.brand span{color:var(--cream);opacity:.6}
+.langb{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;background:rgba(12,17,28,.55);border:1px solid var(--line);color:var(--cream);
+  font:500 12px 'Jost';letter-spacing:.2em;text-transform:uppercase;padding:9px 13px;border-radius:20px}
+.hero h1{font-family:'Forum',serif;font-weight:400;font-size:44px;line-height:1;letter-spacing:.06em;text-transform:uppercase;margin-top:10px}
+.hero .g{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:36px;color:var(--gold2);line-height:1.15;margin-top:4px}
+.hero .d{margin-top:14px;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.today{margin:22px 0 0;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(28,39,82,.55);font-size:16px}
+.today b{color:var(--gold2);font-weight:500}
+
+/* навигация */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:rgba(12,17,28,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;font-size:14px;letter-spacing:.1em;text-transform:uppercase;padding:8px 13px;border:1px solid var(--line);border-radius:20px;color:var(--muted)}
+nav a.on{background:var(--cream);color:var(--night);border-color:var(--cream)}
+
+/* раздели */
+section{padding:40px 20px 10px}
+.sh{display:flex;align-items:baseline;gap:12px}
+.sh .n{font-family:'Forum',serif;font-size:15px;color:var(--gold);border:1px solid var(--gold);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;flex:none;transform:translateY(-4px)}
+h2{font-family:'Forum',serif;font-weight:400;font-size:32px;letter-spacing:.07em;text-transform:uppercase;line-height:1.05}
+.lead{color:var(--muted);margin:10px 0 18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:8px;border:0;text-decoration:none;
+  background:var(--gold);color:var(--night);font:500 15px 'Jost';letter-spacing:.18em;text-transform:uppercase;margin:6px 0}
+.btn.o{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* карти */
+.card{background:rgba(28,39,82,.38);border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}
+.card>img,.card>video{display:block;width:100%;height:auto;background:#000}
+.cb{padding:16px 16px 18px}
+.ct{font-family:'Forum',serif;font-size:22px;letter-spacing:.05em;line-height:1.15}
+.ct .big{color:var(--gold);margin-left:8px}
+ol.st{list-style:none;counter-reset:s;margin-top:10px}
+ol.st li{counter-increment:s;position:relative;padding:6px 0 6px 34px}
+ol.st li:before{content:counter(s);position:absolute;left:0;top:7px;width:23px;height:23px;border-radius:50%;background:var(--gold);color:var(--night);font:500 13px/23px 'Jost';text-align:center}
+.note{margin-top:10px;color:var(--muted);font-style:italic}
+.ask{margin-top:12px;padding:12px 14px;background:rgba(216,180,106,.12);border-left:2px solid var(--gold);font-size:16px}
+.ask:before{content:attr(data-h);display:block;font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+
+/* код */
+.code{text-align:center;padding:26px 16px;border:1px solid var(--gold);border-radius:10px;background:linear-gradient(180deg,rgba(28,39,82,.7),rgba(18,26,58,.7));margin:14px 0}
+.code .v{font-family:'Forum',serif;font-size:54px;letter-spacing:.3em;color:var(--gold2);margin:6px 0 2px;padding-left:.3em}
+.code.wait .v{font-size:20px;letter-spacing:.06em;color:var(--cream);padding:0}
+.code small{color:var(--muted);font-size:16px}
+
+/* wifi */
+.wf{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:10px;font-size:16px}
+.wf dt{color:var(--muted)}
+.wf dd{font-weight:500;letter-spacing:.04em}
+.copy{margin-top:12px;font:500 14px 'Jost';letter-spacing:.16em;text-transform:uppercase;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:8px 14px}
+
+/* къщата — сгъваеми */
+.grp{margin-top:26px}
+.grp>.k{display:block;margin-bottom:6px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;gap:14px;padding:12px 2px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary .th{width:54px;height:54px;border-radius:8px;flex:none;background:var(--navy2) center/cover;border:1px solid var(--line)}
+summary .th.no{display:grid;place-items:center;font-family:'Forum',serif;color:var(--gold);font-size:22px}
+summary .tt{flex:1;font-size:17px;line-height:1.25}
+summary .th.no svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.navb{display:flex;gap:8px}.navb .btn{flex:1;letter-spacing:.04em;text-transform:none;font-size:16px;white-space:nowrap;padding:16px 8px;gap:8px}
+summary:after{content:'+';font-size:24px;color:var(--gold);width:20px;text-align:center}
+details[open] summary:after{content:'–'}
+details .card{margin:0 0 14px}
+.dist{font-size:14px;color:var(--gold);letter-spacing:.1em;display:block}
+
+/* напускане и долна лента */
+.bye{margin:40px 20px;padding:24px 18px;text-align:center;border:1px solid var(--line);border-radius:10px}
+.bye .g{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;color:var(--gold2)}
+footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.2em}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0c111c;border-top:1px solid var(--line)}
+.bar .btn.o{background:#141b2e}
+.bar a{flex:1;margin:0;padding:13px 8px;font-size:15px}
+.err{padding:60px 24px;text-align:center}
+.wx{display:flex;gap:10px;margin-top:10px}
+.wx div{flex:1;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.wx b{display:block;font-family:'Forum',serif;font-size:22px;font-weight:400;color:var(--gold2)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../config.js"></script>
+<script src="../data.js"></script>
+<script>
+/* ============================================================
+   УПЪТВАНЕ ЗА НАСТАНЯВАНЕ — личен линк на гост (етап 1, 09.12.2026)
+   Линкът: gost/#<данни>  (данните = име, дати, код, език; правят се в gost/nov.html)
+   Къщата идва от същия data.js като Мезинска ТВ → един източник.
+   ============================================================ */
+(function () {
+  var C = window.MEZ_CONFIG, D = window.MEZ_DATA;
+
+  /* ---- текстове само за телефона ---- */
+  var NAV_LAT = D.place.lat, NAV_LON = D.place.lon; // ❓ да се провери точката пред вратата (пин от Николай)
+  var GMAPS = 'https://www.google.com/maps/dir/?api=1&destination=' + NAV_LAT + ',' + NAV_LON;
+  var WAZE = 'https://waze.com/ul?ll=' + NAV_LAT + ',' + NAV_LON + '&navigate=yes';
+  function navBtns() {
+    return '<div class="navb"><a class="btn" target="_blank" rel="noopener" href="' + GMAPS + '">' + sv('pin') + 'Google Maps</a>' +
+      '<a class="btn" target="_blank" rel="noopener" href="' + WAZE + '">' + sv('pin') + 'Waze</a></div>';
+  }
+  var MAPQ = { 'map-village': 'Широка лъка архитектурен резерват', 'map-rodopchani': 'Родопчани ресторант Широка лъка', 'map-shop': 'Широка лъка централен площад',
+    'map-lift': 'Кабинков лифт Стойките Пампорово', 'map-throat': 'Пещера Дяволското гърло', 'map-yagodina': 'Ягодинска пещера' };
+  var ROAD_PHOTOS = []; // ▶ снимки на пътя: [{img:'img/pat-1.jpg', bg:'…', en:'…'}] — идват от Николай
+  var ROAD_VIDEO = null; // ▶ видео от последния завой до вратата: 'video/pat.mp4'
+  var UNLOCK_IMG = null; // ▶ снимка на кутията с ключа
+  var L = {
+    bg: { welcome: 'Добре дошли', nights: ['нощувка','нощувки'], road: 'Пътят', arrive: 'Пристигане', house: 'Къщата', leave: 'Напускане',
+      roadLead: 'Навигацията ви води точно до вилата. Последните километри са планински — карайте спокойно.',
+      nav: 'Навигация до вилата', codeH: 'Кодът на кутията с ключа', codeWait: 'Кодът ще се появи тук в деня на пристигането', codeFrom: 'от',
+      codeOver: 'Престоят ви приключи — благодарим ви!', codeNone: 'Ники ще ви изпрати кода в деня на пристигането', codeAsk: 'Кодът не е в линка — пишете на Ники',
+      unlock: ['Кутията с ключа е до входната врата', 'Въведете кода и отворете кутията — ключът е вътре', 'Отключете вратата и затворете кутията'],
+      first: 'Първите три неща', firstLead: 'Щом влезете — интернет, топло и джакузито.',
+      wifiT: 'Wi‑Fi', net: 'Мрежа', pass: 'Парола', copy: 'Копирай паролата', copied: 'Копирано ✓',
+      houseLead: 'Всичко, което е и на телевизора в дневната — тук, в джоба ви.',
+      leaveLead: 'Освобождаване до', thanks: 'Благодарим ви, че бяхте наши гости', again: 'Елате пак — за вас', againOff: 'отстъпка при следващо посещение',
+      call: 'Обадете се', viber: 'Viber', askH: 'Молба към вас', open: 'Как да стигнете',
+      tBefore: function (n) { return n === 1 ? 'Очакваме ви <b>утре</b>. Настаняване след <b>15:00</b>.' : 'Очакваме ви след <b>' + n + ' дни</b>. Настаняване след <b>15:00</b>.'; },
+      tArrive: 'Очакваме ви <b>днес</b> след 15:00. Кодът за ключа вече е в раздел „Пристигане“.',
+      tStay: 'Приятна почивка! Всичко за къщата е по-долу — същото като на телевизора.',
+      tLast: function (t) { return '<b>Днес</b> тръгвате — освобождаване до <b>' + t + '</b>. Вижте „Важно“ → <a href="#leave">„Преди да тръгнете“</a>.'; },
+      tOver: 'Благодарим ви, че бяхте при нас! Ще се радваме да ви видим пак.',
+      bad: 'Линкът не е пълен. Моля, отворете го отново от съобщението на Ники.' },
+    en: { welcome: 'Welcome', nights: ['night','nights'], road: 'Getting here', arrive: 'Arrival', house: 'The house', leave: 'Check-out',
+      roadLead: 'The navigation takes you right to the villa. The last kilometres are mountain roads — drive gently.',
+      nav: 'Navigate to the villa', codeH: 'Key box code', codeWait: 'The code will appear here on your arrival day', codeFrom: 'from',
+      codeOver: 'Your stay is over — thank you!', codeNone: 'Nicky will send you the code on your arrival day', codeAsk: 'The code is not in this link — message Nicky',
+      unlock: ['The key box is next to the front door', 'Enter the code and open the box — the key is inside', 'Unlock the door and close the box'],
+      first: 'The first three things', firstLead: 'As soon as you are in — internet, heating and the hot tub.',
+      wifiT: 'Wi‑Fi', net: 'Network', pass: 'Password', copy: 'Copy password', copied: 'Copied ✓',
+      houseLead: 'Everything from the TV in the living room — here, in your pocket.',
+      leaveLead: 'Check-out by', thanks: 'Thank you for staying with us', again: 'Come back — for you', againOff: 'off your next stay',
+      call: 'Call', viber: 'Viber', askH: 'A small request', open: 'Directions',
+      tBefore: function (n) { return n === 1 ? 'We expect you <b>tomorrow</b>. Check-in from <b>15:00</b>.' : 'We expect you in <b>' + n + ' days</b>. Check-in from <b>15:00</b>.'; },
+      tArrive: 'We expect you <b>today</b> after 15:00. Your key code is now in “Arrival”.',
+      tStay: 'Enjoy your stay! Everything about the house is below — the same as on the TV.',
+      tLast: function (t) { return '<b>Today</b> you leave — check-out by <b>' + t + '</b>. See “Info” → <a href="#leave">“Before you leave”</a>.'; },
+      tOver: 'Thank you for staying with us! We would love to see you again.',
+      bad: 'This link is incomplete. Please open it again from Nicky’s message.' }
+  };
+
+  /* ---- данните на госта от линка ---- */
+  var KEY = 'mezinska';
+  function decode(s) {
+    try {
+      s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+      var b = atob(s), o = '';
+      for (var i = 0; i < b.length; i++) o += String.fromCharCode(b.charCodeAt(i) ^ KEY.charCodeAt(i % KEY.length));
+      return JSON.parse(decodeURIComponent(escape(o)));
+    } catch (e) { return null; }
+  }
+  var G = decode(location.hash.slice(1)) || (location.hash ? null : {});
+  var lang = (G && G.l) || 'bg';
+  try { lang = localStorage.getItem('mez-lang') || lang; } catch (e) {}
+
+  /* ---- дати ---- */
+  function today() { var d = new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+  function p2(n) { return n < 10 ? '0' + n : '' + n; }
+  function days(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); }
+  function fmt(s) { var d = s.split('-'); return +d[2] + ' ' + D.ui[lang].months[+d[1] - 1]; }
+  function range(a, b) {
+    var A = a.split('-'), B = b.split('-');
+    if (A[1] === B[1]) return +A[2] + '–' + +B[2] + ' ' + D.ui[lang].months[+A[1] - 1];
+    return fmt(a) + ' – ' + fmt(b);
+  }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var SV = {
+    pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    phone: '<path d="M6.6 3.5H9l1.4 4-2 1.3a11 11 0 0 0 6.3 6.3l1.3-2 4 1.4v2.4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/>'
+  };
+  function sv(n) { return '<svg viewBox="0 0 24 24">' + SV[n] + '</svg>'; }
+
+  function find(sec, test) { var r = null; (D.sections[sec].items || []).forEach(function (it) { if (!r && test(it)) r = it; }); return r; }
+  var PHONE_ONLY = /камерата на телефона|phone camera|насочете камерата|point your phone/i;
+
+  function card(it, opt) {
+    var t = it[lang] || it.bg, h = '', img = it.img;
+    opt = opt || {};
+    if (it.clip) h += '<video src="../' + it.clip + '" controls playsinline preload="none"' + (img ? ' poster="../' + img + '"' : '') + '></video>';
+    else if (img && !opt.noImg) h += '<img loading="lazy" src="../' + img + '" alt="">';
+    h += '<div class="cb">';
+    if (!opt.noTitle) h += '<div class="ct">' + esc(t.t) + (t.big ? '<span class="big">' + esc(t.big) + '</span>' : '') + '</div>';
+    var steps = (t.steps || []).filter(function (s) { return !PHONE_ONLY.test(s); });
+    if (steps.length) h += '<ol class="st">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+    if (t.note) h += '<div class="note">' + esc(t.note) + '</div>';
+    if (t.ask) h += '<div class="ask" data-h="' + esc(L[lang].askH) + '">' + esc(t.ask) + '</div>';
+    if (it.map) {
+      var q = MAPQ[(it.map.match(/(map-[a-z]+)/) || [])[1]];
+      if (q) h += '<a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '">' + sv('pin') + esc(L[lang].open) + '</a>';
+    }
+    if (it.kind === 'contact') h += contactBtns();
+    if (it.wifiQr) h += '<button class="copy" data-copy="' + esc(C.wifiPassword) + '">' + esc(L[lang].copy) + '</button>';
+    if (it.kind === 'weather') h += '<div class="wx" id="wx"></div>';
+    return h + '</div>';
+  }
+  function contactBtns() {
+    var ph = C.hostPhone.replace(/\s/g, '');
+    return '<a class="btn" href="tel:' + ph + '">' + sv('phone') + esc(L[lang].call) + ' · ' + esc(C.hostName) + '</a>' +
+      '<a class="btn o" href="viber://chat?number=' + encodeURIComponent(ph) + '">' + sv('chat') + 'Viber</a>';
+  }
+
+  function render() {
+    var T = L[lang], U = D.ui[lang];
+    document.documentElement.lang = lang;
+    if (G === null) { document.getElementById('app').innerHTML = '<div class="err">' + esc(T.bad) + '</div>'; return; }
+
+    var td = today(), a = G.a, d = G.d, ct = C.checkoutTime || '11:00', state = '';
+    if (a && d) state = td < a ? 'before' : td === a ? 'arrive' : td < d ? 'stay' : td === d ? 'last' : 'over';
+    var h = '';
+
+    /* шапка */
+    h += '<header class="hero"><div class="brand">SPA VILLA <span>·</span> MEZINSKA</div>' +
+      '<button class="langb" id="lang">' + (lang === 'bg' ? 'EN' : 'BG') + '</button>' +
+      '<div class="k">' + esc(U.place) + '</div><h1>' + esc(T.welcome) + '</h1>';
+    if (G.n) h += '<div class="g">' + esc(G.n) + '</div>';
+    if (a && d) { var n = days(a, d); h += '<div class="d">' + esc(range(a, d)) + ' · ' + n + ' ' + T.nights[n === 1 ? 0 : 1] + '</div>'; }
+    var msg = state === 'before' ? T.tBefore(days(td, a)) : state === 'arrive' ? T.tArrive : state === 'stay' ? T.tStay : state === 'last' ? T.tLast(ct) : state === 'over' ? T.tOver : '';
+    if (msg) h += '<div class="today">' + msg + '</div>';
+    h += '</header>';
+
+    /* навигация между разделите: Пристигане + разделите на ТВ по реда им */
+    var SECS = D.menu.filter(function (m) { var s = D.sections[m.id]; return s && s.items && s.items.length; });
+    h += '<nav id="nav"><a href="#arrive">' + esc(T.arrive) + '</a>' + SECS.map(function (m) { return '<a href="#s-' + m.id + '">' + esc(m[lang]) + '</a>'; }).join('') + '</nav>';
+
+    /* Пристигане: навигация → паркиране → ключът */
+    h += '<section id="arrive"><div class="sh"><h2>' + esc(T.arrive) + '</h2></div>';
+    var times = find('info', function (it) { return it.ic === 'clock'; });
+    if (times) h += '<p class="lead">' + esc((times[lang] || times.bg).steps[0]) + '</p>';
+    h += navBtns();
+    var park = find('info', function (it) { return it.ic === 'car'; });
+    if (park) h += '<div class="card">' + card(park) + '</div>';
+    var show = G.c && (state === 'arrive' || state === 'stay' || state === 'last');
+    if (show) h += '<div class="code"><div class="k">' + esc(T.codeH) + '</div><div class="v">' + esc(G.c) + '</div></div>';
+    else if (state === 'over') h += '<div class="code wait"><div class="v">' + esc(T.codeOver) + '</div></div>';
+    else if (G.c && a) h += '<div class="code wait"><div class="k">' + esc(T.codeH) + '</div><div class="v">' + esc(T.codeWait) + '</div><small>' + esc(fmt(a)) + '</small></div>';
+    else h += '<div class="code wait"><div class="k">' + esc(T.codeH) + '</div><div class="v">' + esc(state === 'arrive' || state === 'stay' || state === 'last' ? T.codeAsk : T.codeNone) + '</div></div>';
+    h += '<div class="card">' + (UNLOCK_IMG ? '<img src="../' + UNLOCK_IMG + '" alt="">' : '') + '<div class="cb"><ol class="st">' +
+      T.unlock.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div></div>';
+    h += '</section>';
+
+    /* разделите — както в приложението на ТВ */
+    SECS.forEach(function (m) {
+      var sec = D.sections[m.id];
+      var items = sec.items.filter(function (it) { return it !== park && it.kind !== 'contact'; });
+      h += '<section id="s-' + m.id + '"><div class="sh"><h2>' + esc(m[lang]) + '</h2></div>';
+      if (sec.kicker) h += '<p class="lead">' + esc(sec.kicker[lang]) + '</p>';
+      items.forEach(function (it) {
+        var t = it[lang] || it.bg, th = it.thumb || it.img;
+        var thumb = th ? '<span class="th" style="background-image:url(\'../' + th + '\')"></span>' : '<span class="th no">' + (IC[it.ic] ? '<svg viewBox="0 0 24 24">' + IC[it.ic] + '</svg>' : '') + '</span>';
+        var dist = it.dist ? '<span class="dist">' + esc(it.dist) + ' ' + esc(it.unit === 'km' ? U.km : it.unit === 'car' ? U.car : U.min) + '</span>' : '';
+        h += '<details' + (it.kind === 'weather' ? ' data-wx' : '') + (it.id === 'leave' ? ' id="leave"' + (state === 'last' ? ' open' : '') : '') + '><summary>' + thumb + '<span class="tt">' + esc(t.t) + dist + '</span></summary><div class="card">' + card(it) + '</div></details>';
+      });
+      h += '</section>';
+    });
+    h += '<div class="bye"><div class="g">' + esc(T.thanks) + '</div>' + (C.returnDiscount ? '<p class="lead" style="margin:8px 0 0">' + esc(T.again) + ' <b style="color:var(--gold2)">' + esc(C.returnDiscount) + '</b> ' + esc(T.againOff) + '</p>' : '') + '</div>';
+    h += '<footer>SPA VILLA · MEZINSKA<br>' + esc(U.place) + '</footer>';
+
+    var ph = C.hostPhone.replace(/\s/g, '');
+    h += '<div class="bar"><a class="btn" href="tel:' + ph + '">' + sv('phone') + esc(C.hostName) + '</a><a class="btn o" href="viber://chat?number=' + encodeURIComponent(ph) + '">' + sv('chat') + 'Viber</a></div>';
+
+    document.getElementById('app').innerHTML = h;
+    wire();
+  }
+
+  function wire() {
+    document.getElementById('lang').onclick = function () {
+      lang = lang === 'bg' ? 'en' : 'bg'; try { localStorage.setItem('mez-lang', lang); } catch (e) {}
+      var y = scrollY; render(); scrollTo(0, y);
+    };
+    document.querySelectorAll('[data-copy]').forEach(function (cp) {
+      cp.onclick = function () {
+        var done = function () { cp.textContent = L[lang].copied; };
+        if (navigator.clipboard) navigator.clipboard.writeText(cp.getAttribute('data-copy')).then(done, done); else done();
+      };
+    });
+    var wx = document.querySelector('details[data-wx]');
+    if (wx) wx.addEventListener('toggle', loadWx, { once: true });
+    /* активен раздел в лентата */
+    var links = document.querySelectorAll('#nav a');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (l) { l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id); }); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(function (el) { io.observe(el); });
+  }
+
+  function loadWx() {
+    var box = document.getElementById('wx'); if (!box) return;
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + D.place.lat + '&longitude=' + D.place.lon +
+      '&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FSofia&forecast_days=4').then(function (r) { return r.json(); }).then(function (j) {
+      box.innerHTML = j.daily.time.map(function (t, i) {
+        var dd = new Date(t + 'T12:00'); return '<div>' + esc(D.ui[lang].days[dd.getDay()].slice(0, 3)) + '<b>' + Math.round(j.daily.temperature_2m_max[i]) + '°</b>' + Math.round(j.daily.temperature_2m_min[i]) + '°</div>';
+      }).join('');
+    }).catch(function () { box.textContent = D.ui[lang].weatherOff; });
+  }
+
+  var IC = {};
+  fetch('../app.js').then(function (r) { return r.text(); }).then(function (js) {
+    ['ICON', 'PIC'].forEach(function (n) {
+      var m = js.match(new RegExp('var ' + n + ' = (\\{[\\s\\S]*?\\n  \\});'));
+      if (m) try { var o = new Function('return ' + m[1])(); for (var k in o) if (!IC[k]) IC[k] = o[k]; } catch (e) {}
+    });
+  }).catch(function () {}).then(render);
+})();
+</script>
+</body>
+</html>
