@@ -63,6 +63,9 @@ ol.st li:before{content:counter(s);position:absolute;left:0;top:7px;width:23px;h
 .code{text-align:center;padding:26px 16px;border:1px solid var(--gold);border-radius:10px;background:linear-gradient(180deg,rgba(28,39,82,.7),rgba(18,26,58,.7));margin:14px 0}
 .code .v{font-family:'Forum',serif;font-size:54px;letter-spacing:.3em;color:var(--gold2);margin:6px 0 2px;padding-left:.3em}
 .code.wait .v{font-size:20px;letter-spacing:.06em;color:var(--cream);padding:0}
+.kim{position:relative}.kim img{display:block;width:100%;height:auto}
+.kov{position:absolute;left:36.5%;top:48.5%;width:28%;height:13%;display:flex;align-items:center;justify-content:center;background:#0c111c;border-radius:8px;
+  font-family:'Forum',serif;font-size:24px;letter-spacing:.32em;padding-left:.32em;color:var(--gold2);box-shadow:0 0 0 2px var(--gold)}
 .code small{color:var(--muted);font-size:16px}
 
 /* wifi */
@@ -128,7 +131,7 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
   var UNLOCK = [ // 10.12.2026 снимки от Николай (IMG_3757/3759/3761); цифрите на кутията са размазани
     { img: 'img/kutiya-1-kade.jpg?v=2', bg: 'Кутията с ключа е вляво от входната врата — зад саксията, под табелата', en: 'The key box is to the left of the front door — behind the plant pot, under the sign' },
     { img: 'img/kutiya-2-kapache.jpg', bg: 'Плъзнете капачето на кутията надолу', en: 'Slide the cover of the box down' },
-    { img: 'img/kutiya-3-kod.jpg', bg: 'Наберете вашия личен код на колелцата, отворете кутията и вземете ключа', en: 'Turn the wheels to your personal code, open the box and take the key' },
+    { img: 'img/kutiya-3-kod.jpg', codeOn: true, bg: 'Наберете вашия личен код на колелцата, отворете кутията и вземете ключа', en: 'Turn the wheels to your personal code, open the box and take the key' },
     { img: null, bg: 'Отключете вратата с ключа. Затворете кутията и разбъркайте цифрите', en: 'Unlock the door with the key. Close the box and scramble the digits' }
   ];
   var L = {
@@ -266,7 +269,8 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
     else if (G.c && a) h += '<div class="code wait"><div class="k">' + esc(T.codeH) + '</div><div class="v">' + esc(T.codeWait) + '</div><small>' + esc(fmt(a)) + '</small></div>';
     else h += '<div class="code wait"><div class="k">' + esc(T.codeH) + '</div><div class="v">' + esc(state === 'arrive' || state === 'stay' || state === 'last' ? T.codeAsk : T.codeNone) + '</div></div>';
     UNLOCK.forEach(function (u, i) {
-      h += '<div class="card">' + (u.img ? '<img loading="lazy" src="../' + u.img + '" alt="">' : '') + '<div class="cb"><ol class="st" style="counter-reset:s ' + i + '"><li>' + esc(u[lang]) + '</li></ol></div></div>';
+      var ov = (u.codeOn && show) ? '<span class="kov">' + esc(G.c) + '</span>' : '';
+      h += '<div class="card">' + (u.img ? '<div class="kim"><img loading="lazy" src="../' + u.img + '" alt="">' + ov + '</div>' : '') + '<div class="cb"><ol class="st" style="counter-reset:s ' + i + '"><li>' + esc(u[lang]) + '</li></ol></div></div>';
     });
     h += '</section>';
 
