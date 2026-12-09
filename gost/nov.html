@@ -1,1 +1,171 @@
-<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Нов гост</title><script>location.replace("novgost.html" + location.hash);</script></head><body></body></html>
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Нов линк за гост · Мезинска</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--night:#0c111c;--navy:#1c2752;--gold:#d8b46a;--cream:#f4ecdc;--muted:rgba(244,236,220,.7);--line:rgba(216,180,106,.3)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--night);color:var(--cream);font:400 17px/1.5 'Jost',system-ui,sans-serif;padding:28px 18px 60px;max-width:560px;margin:auto}
+h1{font:400 28px 'Forum',serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+label{display:block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;font:400 18px 'Jost';background:var(--navy);color:var(--cream);border:1px solid var(--line);border-radius:8px}
+.row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;min-height:52px;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+input[type=date]:invalid,input[type=date][value=""]{color:var(--muted)}
+button,.b{display:block;width:100%;margin-top:12px;padding:15px;border:0;border-radius:8px;background:var(--gold);color:var(--night);font:500 15px 'Jost';letter-spacing:.16em;text-transform:uppercase;text-align:center;text-decoration:none}
+.b.o{background:transparent;color:var(--cream);border:1px solid var(--line)}
+#out{display:none;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.brand{font:400 13px 'Forum',serif;letter-spacing:.38em;color:var(--gold);margin-bottom:6px}
+.err{display:none;color:#f0a796;font-size:15px;margin-top:10px}
+.sum{font:400 22px 'Forum',serif;letter-spacing:.04em;color:var(--cream);margin-bottom:4px}
+.share{display:flex;gap:8px}.share .b{flex:1;margin-top:12px;padding:14px 6px;font-size:13px;letter-spacing:.1em}
+.b.v{background:#7360f2;color:#fff}.b.w{background:#25d366;color:#0c111c}
+.small{font-size:13px;padding:12px}
+#hist{margin-top:34px}#hist .it{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+#hist .it span{flex:1;font-size:15px;line-height:1.3}#hist .it small{display:block;color:var(--muted);font-size:13px}
+#hist .it button{width:auto;margin:0;padding:9px 12px;font-size:12px;background:transparent;color:var(--gold);border:1px solid var(--gold)}
+textarea{height:210px;font-size:15px;line-height:1.45}
+.hint{color:var(--muted);font-size:14px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="brand">SPA VILLA · MEZINSKA</div>
+<h1>Нов линк за гост</h1>
+<label>Име на госта</label><input id="n" placeholder="Мария" autocomplete="off">
+<div class="row">
+  <div><label>Пристигане</label><input id="a" type="date"></div>
+  <div><label>Напускане</label><input id="d" type="date"></div>
+</div>
+<div class="row">
+  <div><label>Код на кутията</label><input id="c" inputmode="numeric" placeholder="1234" autocomplete="off"></div>
+  <div><label>Език</label><select id="l"><option value="bg">Български</option><option value="en">English</option></select></div>
+</div>
+<p class="hint">Кодът се помни на това устройство — пише се само първия път.</p>
+<div class="err" id="err"></div>
+<button id="go">Направи линка</button>
+
+<div id="out">
+  <div class="sum" id="sum"></div>
+  <label>Съобщение за госта</label><textarea id="msg"></textarea>
+  <div class="share">
+    <a class="b v" id="sv">Viber</a>
+    <a class="b w" id="sw" target="_blank">WhatsApp</a>
+    <a class="b o" id="ss">Сподели</a>
+  </div>
+  <button id="cm">Копирай съобщението</button>
+  <div class="share">
+    <button class="b o small" id="cl">Копирай само линка</button>
+    <a class="b o small" id="open" target="_blank">Виж как изглежда</a>
+  </div>
+  <button class="b o" id="again" style="margin-top:22px">+ Нов гост</button>
+  <input id="link" type="hidden">
+</div>
+
+<div id="hist"></div>
+
+<script>
+var BASE = location.href.replace(/nov\.html.*$/, ''), KEY = 'mezinska';
+var MON = ['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'];
+function enc(o) {
+  var s = unescape(encodeURIComponent(JSON.stringify(o))), x = '';
+  for (var i = 0; i < s.length; i++) x += String.fromCharCode(s.charCodeAt(i) ^ KEY.charCodeAt(i % KEY.length));
+  var hx = 'h'; for (var j = 0; j < x.length; j++) hx += ('0' + x.charCodeAt(j).toString(16)).slice(-2);
+  return hx; // само цифри и малки букви — не се чупи във Viber/SMS
+}
+function $(i) { return document.getElementById(i); }
+function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function range(a, d) {
+  var A = a.split('-'), B = d.split('-'), n = Math.round((Date.parse(d) - Date.parse(a)) / 864e5);
+  var r = A[1] === B[1] ? +A[2] + '–' + +B[2] + ' ' + MON[+A[1] - 1] : +A[2] + ' ' + MON[+A[1] - 1] + ' – ' + +B[2] + ' ' + MON[+B[1] - 1];
+  return r + ' · ' + n + (n === 1 ? ' нощувка' : ' нощувки');
+}
+try {
+  var hm = location.hash.match(/c=(\d+)/); // линк за Николай: nov.html#c=КОД → запомня кода на това устройство, без да е във файла
+  if (hm) { localStorage.setItem('mez-code', hm[1]); history.replaceState(null, '', location.pathname); }
+  var mc = localStorage.getItem('mez-code'); if (mc) $('c').value = mc;
+} catch (e) {}
+$('c').addEventListener('input', function () { try { localStorage.setItem('mez-code', this.value.trim()); } catch (e) {} });
+var t0 = new Date(); $('a').min = t0.toISOString().slice(0, 10);
+$('a').onchange = function () {
+  $('d').min = this.value;
+  if (!$('d').value || $('d').value <= this.value) { var x = new Date(this.value + 'T12:00'); x.setDate(x.getDate() + 2); $('d').value = x.toISOString().slice(0, 10); }
+};
+function err(t) { $('err').textContent = t; $('err').style.display = t ? 'block' : 'none'; }
+
+function message(o, link) {
+  var first = o.n ? o.n.split(' ')[0] : '';
+  if (o.l === 'en') return 'Hello' + (first ? ' ' + first : '') + '!\n\n' +
+    'Thank you for choosing Spa Villa Mezinska!\n\n' +
+    'Everything for your stay is in this link — how to get here, where to park, your personal key code and all the instructions for the house:\n\n' +
+    link + '\n\n' +
+    'We built this villa with a lot of love, and I would be very grateful if you take care of it as if it were your own home.\n\n' +
+    'Inside you will find instructions for the hot tub, the gas barbecue and everything else. Please pay special attention to the videos about the hot tub cover and the gas barbecue — they are a little special.\n\n' +
+    'Check-in from 15:00, check-out by 11:00.\n\n' +
+    'If you need any help, do not hesitate to message or call me — I am always here for you.\n\n' +
+    'Wishing you wonderful moments with your loved ones at Spa Villa Mezinska!\nNikolay';
+  return 'Здравейте' + (first ? ', ' + first : '') + '!\n\n' +
+    'Благодаря Ви, че избрахте Спа Вила Мезинска!\n\n' +
+    'Всичко за престоя Ви е в този линк — как да стигнете, къде да паркирате, Вашият личен код за ключа и всички инструкции за къщата:\n\n' +
+    link + '\n\n' +
+    'Направихме тази вила с много любов и ще Ви бъда много благодарен, ако се грижите за нея като за свой дом.\n\n' +
+    'Вътре ще намерите инструкции за джакузито, газовото барбекю и всичко останало. Моля Ви, обърнете специално внимание на видеата за покривалото на джакузито и за газовото барбекю — те са малко по-особени.\n\n' +
+    'Настаняване след 15:00, освобождаване до 11:00.\n\n' +
+    'Ако имате нужда от помощ, не се колебайте да ми пишете или да ми се обадите — аз съм на линия.\n\n' +
+    'С пожелания за хубави моменти с любимите хора в Спа Вила Мезинска!\nНиколай';
+}
+function show(o) {
+  var link = BASE + '#' + enc(o), m = message(o, link);
+  $('link').value = link; $('open').href = link; $('msg').value = m;
+  $('sum').textContent = (o.n || 'Гост') + ' · ' + range(o.a, o.d);
+  $('sv').href = 'viber://forward?text=' + encodeURIComponent(m);
+  $('sw').href = 'https://wa.me/?text=' + encodeURIComponent(m);
+  $('ss').style.display = navigator.share ? '' : 'none';
+  ['cm', 'cl'].forEach(function (i) { $(i).textContent = $(i).getAttribute('data-t') || $(i).textContent; });
+  $('out').style.display = 'block';
+  $('out').scrollIntoView({ behavior: 'smooth' });
+}
+$('cm').setAttribute('data-t', $('cm').textContent); $('cl').setAttribute('data-t', $('cl').textContent);
+$('ss').onclick = function () { navigator.share({ text: $('msg').value }).catch(function () {}); };
+
+$('go').onclick = function () {
+  var o = { n: $('n').value.trim(), a: $('a').value, d: $('d').value, c: $('c').value.trim(), l: $('l').value };
+  if (!o.a || !o.d) return err('Изберете датите на пристигане и напускане.');
+  if (o.d <= o.a) return err('Напускането трябва да е след пристигането.');
+  if (!o.c) return err('Напишете кода на кутията (само първия път).');
+  err('');
+  try { localStorage.setItem('mez-code', o.c); } catch (e) {}
+  save(o); show(o); hist();
+};
+$('again').onclick = function () { $('n').value = ''; $('a').value = ''; $('d').value = ''; $('out').style.display = 'none'; scrollTo({ top: 0, behavior: 'smooth' }); $('n').focus(); };
+
+/* последните гости — само на това устройство */
+function list() { try { return JSON.parse(localStorage.getItem('mez-guests') || '[]'); } catch (e) { return []; } }
+function save(o) {
+  var L = list().filter(function (g) { return !(g.n === o.n && g.a === o.a); });
+  L.unshift({ n: o.n, a: o.a, d: o.d, l: o.l }); L = L.slice(0, 15);
+  try { localStorage.setItem('mez-guests', JSON.stringify(L)); } catch (e) {}
+}
+function hist() {
+  var L = list(), today = new Date().toISOString().slice(0, 10);
+  L = L.filter(function (g) { return g.d >= today; });
+  if (!L.length) { $('hist').innerHTML = ''; return; }
+  $('hist').innerHTML = '<label>Последни гости</label>' + L.map(function (g, i) {
+    return '<div class="it"><span>' + esc(g.n || 'Гост') + '<small>' + esc(range(g.a, g.d)) + (g.l === 'en' ? ' · EN' : '') + '</small></span><button data-i="' + i + '">Отвори</button></div>';
+  }).join('');
+  [].forEach.call(document.querySelectorAll('#hist button'), function (b) {
+    b.onclick = function () { var g = L[+b.getAttribute('data-i')]; show({ n: g.n, a: g.a, d: g.d, c: $('c').value.trim(), l: g.l }); };
+  });
+}
+hist();
+
+function copy(id, btn) { var t = $(id).value; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { btn.textContent = 'Копирано ✓'; }, function () { var x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select(); document.execCommand('copy'); x.remove(); btn.textContent = 'Копирано ✓'; }); }
+$('cl').onclick = function () { copy('link', this); };
+$('cm').onclick = function () { copy('msg', this); };
+</script>
+</body>
+</html>
