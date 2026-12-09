@@ -18,7 +18,7 @@ a{color:inherit}
 
 /* шапка */
 .hero{position:relative;min-height:min(78vh,640px);display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px 34px;
-  background:linear-gradient(180deg,rgba(12,17,28,.7) 0%,rgba(12,17,28,.1) 22%,rgba(12,17,28,.15) 35%,rgba(12,17,28,.92) 88%,var(--night) 100%),url(../img/vecher-hd.jpg) center/cover}
+  background:linear-gradient(180deg,rgba(12,17,28,.7) 0%,rgba(12,17,28,.1) 22%,rgba(12,17,28,.15) 35%,rgba(12,17,28,.92) 88%,var(--night) 100%),url(../img/DJI_0886.jpg) var(--hx,68%) center/cover}
 .brand{position:absolute;top:calc(18px + env(safe-area-inset-top));left:22px;font-family:'Forum',serif;font-size:15px;letter-spacing:.32em;color:var(--gold2);text-shadow:0 1px 10px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.8)}
 .brand span{color:var(--cream);opacity:.6}
 .langb{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;background:rgba(12,17,28,.55);border:1px solid var(--line);color:var(--cream);
@@ -257,7 +257,6 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
     h += '<section id="arrive"><div class="sh"><h2>' + esc(T.arrive) + '</h2></div>';
     var times = find('info', function (it) { return it.ic === 'clock'; });
     if (times) h += '<p class="lead">' + esc((times[lang] || times.bg).steps[0]) + '</p>';
-    h += '<div class="card"><img src="../img/DJI_0886.jpg" alt=""><div class="cb"><div class="note" style="margin:0;font-style:normal">' + esc(T.house1) + '</div></div></div>';
     h += navBtns();
     var park = find('info', function (it) { return it.ic === 'car'; });
     if (park) h += '<div class="card">' + card(park) + '</div>';
