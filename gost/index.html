@@ -142,7 +142,7 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
       houseLead: 'Всичко, което е и на телевизора в дневната — тук, в джоба ви.',
       leaveLead: 'Освобождаване до', thanks: 'Благодарим ви, че бяхте наши гости', again: 'Елате пак — за вас', againOff: 'отстъпка при следващо посещение',
       call: 'Обадете се', viber: 'Viber', askH: 'Молба към вас', open: 'Как да стигнете',
-      tBefore: function (n) { return n === 1 ? 'Очакваме ви <b>утре</b>. Настаняване след <b>15:00</b>.' : 'Очакваме ви след <b>' + n + ' дни</b>. Настаняване след <b>15:00</b>.'; },
+      tBefore: function (n) { return n === 1 ? 'Очакваме ви <b>утре</b>. Настаняване след <b>15:00</b>.' : 'Очакваме ви след <b>' + n + ' дни</b>. Настаняване след <b>15:00</b>. Кодът за ключа е в „Пристигане“.'; },
       tArrive: 'Очакваме ви <b>днес</b> след 15:00. Кодът за ключа вече е в раздел „Пристигане“.',
       tStay: 'Приятна почивка! Всичко за къщата е по-долу — същото като на телевизора.',
       tLast: function (t) { return '<b>Днес</b> тръгвате — освобождаване до <b>' + t + '</b>. Вижте „Важно“ → <a href="#leave">„Преди да тръгнете“</a>.'; },
@@ -158,7 +158,7 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
       houseLead: 'Everything from the TV in the living room — here, in your pocket.',
       leaveLead: 'Check-out by', thanks: 'Thank you for staying with us', again: 'Come back — for you', againOff: 'off your next stay',
       call: 'Call', viber: 'Viber', askH: 'A small request', open: 'Directions',
-      tBefore: function (n) { return n === 1 ? 'We expect you <b>tomorrow</b>. Check-in from <b>15:00</b>.' : 'We expect you in <b>' + n + ' days</b>. Check-in from <b>15:00</b>.'; },
+      tBefore: function (n) { return n === 1 ? 'We expect you <b>tomorrow</b>. Check-in from <b>15:00</b>.' : 'We expect you in <b>' + n + ' days</b>. Check-in from <b>15:00</b>. Your key code is in “Arrival”.'; },
       tArrive: 'We expect you <b>today</b> after 15:00. Your key code is now in “Arrival”.',
       tStay: 'Enjoy your stay! Everything about the house is below — the same as on the TV.',
       tLast: function (t) { return '<b>Today</b> you leave — check-out by <b>' + t + '</b>. See “Info” → <a href="#leave">“Before you leave”</a>.'; },
@@ -260,7 +260,7 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
     h += navBtns();
     var park = find('info', function (it) { return it.ic === 'car'; });
     if (park) h += '<div class="card">' + card(park) + '</div>';
-    var show = G.c && (state === 'arrive' || state === 'stay' || state === 'last');
+    var show = G.c && state !== 'over'; // 10.12.2026: временно (до смарт бравата) кодът се вижда веднага, не от деня на пристигане
     if (show) h += '<div class="code"><div class="k">' + esc(T.codeH) + '</div><div class="v">' + esc(G.c) + '</div><small>' + esc(T.codeSub) + '</small></div>';
     else if (state === 'over') h += '<div class="code wait"><div class="v">' + esc(T.codeOver) + '</div></div>';
     else if (G.c && a) h += '<div class="code wait"><div class="k">' + esc(T.codeH) + '</div><div class="v">' + esc(T.codeWait) + '</div><small>' + esc(fmt(a)) + '</small></div>';

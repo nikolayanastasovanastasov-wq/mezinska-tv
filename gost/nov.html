@@ -35,7 +35,7 @@ textarea{height:210px;font-size:15px;line-height:1.45}
   <div><label>Код на кутията</label><input id="c" inputmode="numeric" placeholder="1234"></div>
   <div><label>Език</label><select id="l"><option value="bg">Български</option><option value="en">English</option></select></div>
 </div>
-<p class="hint">Кодът се помни на това устройство — пише се само първия път. Гостът го вижда само от деня на пристигането до деня на напускането.</p>
+<p class="hint">Кодът се помни на това устройство — пише се само първия път. Гостът го вижда веднага в линка (до деня на напускането).</p>
 <button id="go">Направи линка</button>
 
 <div id="out">
@@ -63,8 +63,8 @@ $('go').onclick = function () {
   var link = BASE + '#' + enc(o), first = o.n ? o.n.split(' ')[0] : '';
   $('link').value = link; $('open').href = link;
   $('msg').value = o.l === 'en'
-    ? 'Hello' + (first ? ' ' + first : '') + '!\n\nEverything for your stay at Spa Villa Mezinska is in one link — the route, parking, the key code (it appears on your arrival day), Wi‑Fi and how everything in the house works:\n\n' + link + '\n\nCheck-in from 15:00, check-out by 11:00. If you need anything — just write to me here.\n\nSee you soon,\nNicky'
-    : 'Здравейте' + (first ? ', ' + first : '') + '!\n\nВсичко за престоя ви в Спа Вила Мезинска е в един линк — пътят, паркирането, кодът за ключа (появява се в деня на пристигането), Wi‑Fi и как работи всичко в къщата:\n\n' + link + '\n\nНастаняване след 15:00, освобождаване до 11:00. Ако ви трябва нещо — пишете ми тук.\n\nДо скоро,\nНики';
+    ? 'Hello' + (first ? ' ' + first : '') + '!\n\nEverything for your stay at Spa Villa Mezinska is in one link — the route, parking, the key code, Wi‑Fi and how everything in the house works:\n\n' + link + '\n\nCheck-in from 15:00, check-out by 11:00. If you need anything — just write to me here.\n\nSee you soon,\nNicky'
+    : 'Здравейте' + (first ? ', ' + first : '') + '!\n\nВсичко за престоя ви в Спа Вила Мезинска е в един линк — пътят, паркирането, кодът за ключа, Wi‑Fi и как работи всичко в къщата:\n\n' + link + '\n\nНастаняване след 15:00, освобождаване до 11:00. Ако ви трябва нещо — пишете ми тук.\n\nДо скоро,\nНики';
   $('out').style.display = 'block';
 };
 function copy(id, btn) { var t = $(id).value; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { btn.textContent = 'Копирано ✓'; }, function () { $(id).select(); document.execCommand('copy'); btn.textContent = 'Копирано ✓'; }); }
