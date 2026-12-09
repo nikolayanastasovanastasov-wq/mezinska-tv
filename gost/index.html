@@ -143,7 +143,7 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
       first: 'Първите три неща', house1: 'Така изглежда вилата отгоре — с джакузито и верандата', firstLead: 'Щом влезете — интернет, топло и джакузито.',
       wifiT: 'Wi‑Fi', net: 'Мрежа', pass: 'Парола', copy: 'Копирай паролата', copied: 'Копирано ✓',
       houseLead: 'Всичко, което е и на телевизора в дневната — тук, в джоба ви.',
-      leaveLead: 'Освобождаване до', thanks: 'Благодарим ви, че бяхте наши гости', again: 'Елате пак — за вас', againOff: 'отстъпка при следващо посещение',
+      leaveLead: 'Освобождаване до', thanks: 'Благодарим ви, че бяхте наши гости', again: 'Елате пак — за вас', seeYou: 'Ще ви чакаме отново!', againOff: 'отстъпка при следващо посещение',
       call: 'Обадете се', viber: 'Viber', askH: 'Молба към вас', open: 'Как да стигнете',
       tBefore: function (n) { return n === 1 ? 'Очакваме ви <b>утре</b>. Настаняване след <b>15:00</b>.' : 'Очакваме ви след <b>' + n + ' дни</b>. Настаняване след <b>15:00</b>. Кодът за ключа е в „Пристигане“.'; },
       tArrive: 'Очакваме ви <b>днес</b> след 15:00. Кодът за ключа вече е в раздел „Пристигане“.',
@@ -159,7 +159,7 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
       first: 'The first three things', house1: 'This is the villa from above — with the hot tub and the veranda', firstLead: 'As soon as you are in — internet, heating and the hot tub.',
       wifiT: 'Wi‑Fi', net: 'Network', pass: 'Password', copy: 'Copy password', copied: 'Copied ✓',
       houseLead: 'Everything from the TV in the living room — here, in your pocket.',
-      leaveLead: 'Check-out by', thanks: 'Thank you for staying with us', again: 'Come back — for you', againOff: 'off your next stay',
+      leaveLead: 'Check-out by', thanks: 'Thank you for staying with us', again: 'Come back — for you', seeYou: 'We look forward to welcoming you again!', againOff: 'off your next stay',
       call: 'Call', viber: 'Viber', askH: 'A small request', open: 'Directions',
       tBefore: function (n) { return n === 1 ? 'We expect you <b>tomorrow</b>. Check-in from <b>15:00</b>.' : 'We expect you in <b>' + n + ' days</b>. Check-in from <b>15:00</b>. Your key code is in “Arrival”.'; },
       tArrive: 'We expect you <b>today</b> after 15:00. Your key code is now in “Arrival”.',
@@ -288,7 +288,7 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
       });
       h += '</section>';
     });
-    h += '<div class="bye"><div class="g">' + esc(T.thanks) + '</div>' + '' + '</div>';
+    h += '<div class="bye"><div class="g">' + esc(T.thanks) + '</div><p class="lead" style="margin:8px 0 0">' + esc(T.seeYou) + '</p></div>';
     h += '<footer>SPA VILLA · MEZINSKA<br>' + esc(U.place) + '</footer>';
 
     var ph = C.hostPhone.replace(/\s/g, '');
