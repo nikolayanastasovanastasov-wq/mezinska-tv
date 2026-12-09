@@ -55,7 +55,11 @@ function enc(o) {
   return hx; // само цифри и малки букви — не се чупи във Viber/SMS
 }
 function $(i) { return document.getElementById(i); }
-try { var mc = localStorage.getItem('mez-code'); if (mc) $('c').value = mc; } catch (e) {}
+try {
+  var hm = location.hash.match(/c=(\d+)/); // линк за Николай: nov.html#c=КОД → запомня кода на това устройство, без да е във файла
+  if (hm) { localStorage.setItem('mez-code', hm[1]); history.replaceState(null, '', location.pathname); }
+  var mc = localStorage.getItem('mez-code'); if (mc) $('c').value = mc;
+} catch (e) {}
 $('go').onclick = function () {
   var o = { n: $('n').value.trim(), a: $('a').value, d: $('d').value, c: $('c').value.trim(), l: $('l').value };
   if (!o.a || !o.d || o.d <= o.a) { alert('Провери датите.'); return; }
