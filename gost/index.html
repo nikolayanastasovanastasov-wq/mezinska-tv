@@ -165,6 +165,8 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
   var KEY = 'mezinska';
   function decode(s) {
     try {
+      s = s.replace(/[^0-9A-Za-z_\-]/g, '');
+      if (/^h[0-9a-f]+$/.test(s)) { var r = ''; for (var j = 1; j + 1 < s.length; j += 2) r += String.fromCharCode(parseInt(s.substr(j, 2), 16)); s = btoa(r); }
       s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
       var b = atob(s), o = '';
       for (var i = 0; i < b.length; i++) o += String.fromCharCode(b.charCodeAt(i) ^ KEY.charCodeAt(i % KEY.length));
