@@ -93,7 +93,7 @@ details .card{margin:0 0 14px}
 footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.2em}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0c111c;border-top:1px solid var(--line)}
 .bar .btn.o{background:#141b2e}
-.bar a{flex:1;margin:0;padding:13px 8px;font-size:15px}
+.bar a{flex:1;margin:0;padding:13px 4px;font-size:13px;letter-spacing:.08em;gap:6px}
 .err{padding:60px 24px;text-align:center}
 .wx{display:flex;gap:10px;margin-top:10px}
 .wx div{flex:1;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:8px;font-size:14px}
@@ -126,7 +126,7 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
   var ROAD_PHOTOS = []; // ▶ снимки на пътя: [{img:'img/pat-1.jpg', bg:'…', en:'…'}] — идват от Николай
   var ROAD_VIDEO = null; // ▶ видео от последния завой до вратата: 'video/pat.mp4'
   var UNLOCK = [ // 10.12.2026 снимки от Николай (IMG_3757/3759/3761); цифрите на кутията са размазани
-    { img: 'img/kutiya-1-kade.jpg', bg: 'Кутията с ключа е вляво от входната врата — зад саксията, под табелата', en: 'The key box is to the left of the front door — behind the plant pot, under the sign' },
+    { img: 'img/kutiya-1-kade.jpg?v=2', bg: 'Кутията с ключа е вляво от входната врата — зад саксията, под табелата', en: 'The key box is to the left of the front door — behind the plant pot, under the sign' },
     { img: 'img/kutiya-2-kapache.jpg', bg: 'Плъзнете капачето на кутията надолу', en: 'Slide the cover of the box down' },
     { img: 'img/kutiya-3-kod.jpg', bg: 'Наберете вашия личен код на колелцата, отворете кутията и вземете ключа', en: 'Turn the wheels to your personal code, open the box and take the key' },
     { img: null, bg: 'Отключете вратата с ключа. Затворете кутията и разбъркайте цифрите', en: 'Unlock the door with the key. Close the box and scramble the digits' }
@@ -137,7 +137,7 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
       nav: 'Навигация до вилата', codeH: 'Вашият личен код', codeSub: 'за кутията с ключа · само за вашия престой', codeWait: 'Кодът ще се появи тук в деня на пристигането', codeFrom: 'от',
       codeOver: 'Престоят ви приключи — благодарим ви!', codeNone: 'Ники ще ви изпрати кода в деня на пристигането', codeAsk: 'Кодът не е в линка — пишете на Ники',
       unlock: ['Кутията с ключа е до входната врата', 'Въведете кода и отворете кутията — ключът е вътре', 'Отключете вратата и затворете кутията'],
-      first: 'Първите три неща', firstLead: 'Щом влезете — интернет, топло и джакузито.',
+      first: 'Първите три неща', house1: 'Така изглежда вилата отгоре — с джакузито и верандата', firstLead: 'Щом влезете — интернет, топло и джакузито.',
       wifiT: 'Wi‑Fi', net: 'Мрежа', pass: 'Парола', copy: 'Копирай паролата', copied: 'Копирано ✓',
       houseLead: 'Всичко, което е и на телевизора в дневната — тук, в джоба ви.',
       leaveLead: 'Освобождаване до', thanks: 'Благодарим ви, че бяхте наши гости', again: 'Елате пак — за вас', againOff: 'отстъпка при следващо посещение',
@@ -153,7 +153,7 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
       nav: 'Navigate to the villa', codeH: 'Your personal code', codeSub: 'for the key box · valid for your stay only', codeWait: 'The code will appear here on your arrival day', codeFrom: 'from',
       codeOver: 'Your stay is over — thank you!', codeNone: 'Nicky will send you the code on your arrival day', codeAsk: 'The code is not in this link — message Nicky',
       unlock: ['The key box is next to the front door', 'Enter the code and open the box — the key is inside', 'Unlock the door and close the box'],
-      first: 'The first three things', firstLead: 'As soon as you are in — internet, heating and the hot tub.',
+      first: 'The first three things', house1: 'This is the villa from above — with the hot tub and the veranda', firstLead: 'As soon as you are in — internet, heating and the hot tub.',
       wifiT: 'Wi‑Fi', net: 'Network', pass: 'Password', copy: 'Copy password', copied: 'Copied ✓',
       houseLead: 'Everything from the TV in the living room — here, in your pocket.',
       leaveLead: 'Check-out by', thanks: 'Thank you for staying with us', again: 'Come back — for you', againOff: 'off your next stay',
@@ -257,6 +257,7 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
     h += '<section id="arrive"><div class="sh"><h2>' + esc(T.arrive) + '</h2></div>';
     var times = find('info', function (it) { return it.ic === 'clock'; });
     if (times) h += '<p class="lead">' + esc((times[lang] || times.bg).steps[0]) + '</p>';
+    h += '<div class="card"><img src="../img/DJI_0886.jpg" alt=""><div class="cb"><div class="note" style="margin:0;font-style:normal">' + esc(T.house1) + '</div></div></div>';
     h += navBtns();
     var park = find('info', function (it) { return it.ic === 'car'; });
     if (park) h += '<div class="card">' + card(park) + '</div>';
@@ -288,7 +289,7 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
     h += '<footer>SPA VILLA · MEZINSKA<br>' + esc(U.place) + '</footer>';
 
     var ph = C.hostPhone.replace(/\s/g, '');
-    h += '<div class="bar"><a class="btn" href="tel:' + ph + '">' + sv('phone') + esc(C.hostName) + '</a><a class="btn o" href="viber://chat?number=' + encodeURIComponent(ph) + '">' + sv('chat') + 'Viber</a></div>';
+    h += '<div class="bar"><a class="btn" href="tel:' + ph + '">' + sv('phone') + esc(C.hostName) + '</a><a class="btn o" href="viber://chat?number=' + encodeURIComponent(ph) + '">' + sv('chat') + 'Viber</a><a class="btn o" href="https://wa.me/' + ph.replace(/\D/g, '') + '">' + sv('chat') + 'WhatsApp</a></div>';
 
     document.getElementById('app').innerHTML = h;
     wire();
