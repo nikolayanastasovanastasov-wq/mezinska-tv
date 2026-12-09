@@ -89,6 +89,7 @@ try {
   if (hm) { localStorage.setItem('mez-code', hm[1]); history.replaceState(null, '', location.pathname); }
   var mc = localStorage.getItem('mez-code'); if (mc) $('c').value = mc;
 } catch (e) {}
+$('c').addEventListener('input', function () { try { localStorage.setItem('mez-code', this.value.trim()); } catch (e) {} });
 var t0 = new Date(); $('a').min = t0.toISOString().slice(0, 10);
 $('a').onchange = function () {
   $('d').min = this.value;
