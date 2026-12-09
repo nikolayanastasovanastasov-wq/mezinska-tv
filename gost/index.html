@@ -125,11 +125,16 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
     'map-lift': 'Кабинков лифт Стойките Пампорово', 'map-throat': 'Пещера Дяволското гърло', 'map-yagodina': 'Ягодинска пещера' };
   var ROAD_PHOTOS = []; // ▶ снимки на пътя: [{img:'img/pat-1.jpg', bg:'…', en:'…'}] — идват от Николай
   var ROAD_VIDEO = null; // ▶ видео от последния завой до вратата: 'video/pat.mp4'
-  var UNLOCK_IMG = null; // ▶ снимка на кутията с ключа
+  var UNLOCK = [ // 10.12.2026 снимки от Николай (IMG_3757/3759/3761); цифрите на кутията са размазани
+    { img: 'img/kutiya-1-kade.jpg', bg: 'Кутията с ключа е вляво от входната врата — зад саксията, под табелата', en: 'The key box is to the left of the front door — behind the plant pot, under the sign' },
+    { img: 'img/kutiya-2-kapache.jpg', bg: 'Плъзнете капачето на кутията надолу', en: 'Slide the cover of the box down' },
+    { img: 'img/kutiya-3-kod.jpg', bg: 'Наберете вашия личен код на колелцата, отворете кутията и вземете ключа', en: 'Turn the wheels to your personal code, open the box and take the key' },
+    { img: null, bg: 'Отключете вратата с ключа. Затворете кутията и разбъркайте цифрите', en: 'Unlock the door with the key. Close the box and scramble the digits' }
+  ];
   var L = {
     bg: { welcome: 'Добре дошли', nights: ['нощувка','нощувки'], road: 'Пътят', arrive: 'Пристигане', house: 'Къщата', leave: 'Напускане',
       roadLead: 'Навигацията ви води точно до вилата. Последните километри са планински — карайте спокойно.',
-      nav: 'Навигация до вилата', codeH: 'Кодът на кутията с ключа', codeWait: 'Кодът ще се появи тук в деня на пристигането', codeFrom: 'от',
+      nav: 'Навигация до вилата', codeH: 'Вашият личен код', codeSub: 'за кутията с ключа · само за вашия престой', codeWait: 'Кодът ще се появи тук в деня на пристигането', codeFrom: 'от',
       codeOver: 'Престоят ви приключи — благодарим ви!', codeNone: 'Ники ще ви изпрати кода в деня на пристигането', codeAsk: 'Кодът не е в линка — пишете на Ники',
       unlock: ['Кутията с ключа е до входната врата', 'Въведете кода и отворете кутията — ключът е вътре', 'Отключете вратата и затворете кутията'],
       first: 'Първите три неща', firstLead: 'Щом влезете — интернет, топло и джакузито.',
@@ -145,7 +150,7 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
       bad: 'Линкът не е пълен. Моля, отворете го отново от съобщението на Ники.' },
     en: { welcome: 'Welcome', nights: ['night','nights'], road: 'Getting here', arrive: 'Arrival', house: 'The house', leave: 'Check-out',
       roadLead: 'The navigation takes you right to the villa. The last kilometres are mountain roads — drive gently.',
-      nav: 'Navigate to the villa', codeH: 'Key box code', codeWait: 'The code will appear here on your arrival day', codeFrom: 'from',
+      nav: 'Navigate to the villa', codeH: 'Your personal code', codeSub: 'for the key box · valid for your stay only', codeWait: 'The code will appear here on your arrival day', codeFrom: 'from',
       codeOver: 'Your stay is over — thank you!', codeNone: 'Nicky will send you the code on your arrival day', codeAsk: 'The code is not in this link — message Nicky',
       unlock: ['The key box is next to the front door', 'Enter the code and open the box — the key is inside', 'Unlock the door and close the box'],
       first: 'The first three things', firstLead: 'As soon as you are in — internet, heating and the hot tub.',
@@ -256,12 +261,13 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
     var park = find('info', function (it) { return it.ic === 'car'; });
     if (park) h += '<div class="card">' + card(park) + '</div>';
     var show = G.c && (state === 'arrive' || state === 'stay' || state === 'last');
-    if (show) h += '<div class="code"><div class="k">' + esc(T.codeH) + '</div><div class="v">' + esc(G.c) + '</div></div>';
+    if (show) h += '<div class="code"><div class="k">' + esc(T.codeH) + '</div><div class="v">' + esc(G.c) + '</div><small>' + esc(T.codeSub) + '</small></div>';
     else if (state === 'over') h += '<div class="code wait"><div class="v">' + esc(T.codeOver) + '</div></div>';
     else if (G.c && a) h += '<div class="code wait"><div class="k">' + esc(T.codeH) + '</div><div class="v">' + esc(T.codeWait) + '</div><small>' + esc(fmt(a)) + '</small></div>';
     else h += '<div class="code wait"><div class="k">' + esc(T.codeH) + '</div><div class="v">' + esc(state === 'arrive' || state === 'stay' || state === 'last' ? T.codeAsk : T.codeNone) + '</div></div>';
-    h += '<div class="card">' + (UNLOCK_IMG ? '<img src="../' + UNLOCK_IMG + '" alt="">' : '') + '<div class="cb"><ol class="st">' +
-      T.unlock.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div></div>';
+    UNLOCK.forEach(function (u, i) {
+      h += '<div class="card">' + (u.img ? '<img loading="lazy" src="../' + u.img + '" alt="">' : '') + '<div class="cb"><ol class="st" style="counter-reset:s ' + i + '"><li>' + esc(u[lang]) + '</li></ol></div></div>';
+    });
     h += '</section>';
 
     /* разделите — както в приложението на ТВ */
@@ -270,11 +276,11 @@ footer{padding:30px 20px 120px;text-align:center;color:var(--muted);font-size:13
       var items = sec.items.filter(function (it) { return it !== park && it.kind !== 'contact'; });
       h += '<section id="s-' + m.id + '"><div class="sh"><h2>' + esc(m[lang]) + '</h2></div>';
       if (sec.kicker) h += '<p class="lead">' + esc(sec.kicker[lang]) + '</p>';
-      items.forEach(function (it) {
+      items.forEach(function (it, idx) {
         var t = it[lang] || it.bg, th = it.thumb || it.img;
         var thumb = th ? '<span class="th" style="background-image:url(\'../' + th + '\')"></span>' : '<span class="th no">' + (IC[it.ic] ? '<svg viewBox="0 0 24 24">' + IC[it.ic] + '</svg>' : '') + '</span>';
         var dist = it.dist ? '<span class="dist">' + esc(it.dist) + ' ' + esc(it.unit === 'km' ? U.km : it.unit === 'car' ? U.car : U.min) + '</span>' : '';
-        h += '<details' + (it.kind === 'weather' ? ' data-wx' : '') + (it.id === 'leave' ? ' id="leave"' + (state === 'last' ? ' open' : '') : '') + '><summary>' + thumb + '<span class="tt">' + esc(t.t) + dist + '</span></summary><div class="card">' + card(it) + '</div></details>';
+        h += '<details' + (it.kind === 'weather' ? ' data-wx' : '') + (it.id === 'leave' ? ' id="leave"' + (state === 'last' ? ' open' : '') : '') + (idx === 0 ? ' open' : '') + '><summary>' + thumb + '<span class="tt">' + esc(t.t) + dist + '</span></summary><div class="card">' + card(it) + '</div></details>';
       });
       h += '</section>';
     });
