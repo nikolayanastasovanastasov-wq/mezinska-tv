@@ -42,26 +42,30 @@ window.MEZ_DATA = {
       title: { bg: "Къщата", en: "The house" },
       kicker: { bg: "Как работи всичко", en: "How everything works" },
       items: [
-        { ic: "sofa", img: null, /* №28 видео разтягане — TODO: как се разтяга */
+        { tile: "icon", ic: "sofa", img: "img/divan.jpg", /* 09.12 IMG_3465/3468/3471 */
           bg: { t: "Разтегателен диван", s: "Диван легло", steps: [
-            "Диванът в дневната се разтяга за още двама гости",
-            "Спално бельо, хавлии и халати за тях — в двете ракли под дивана",
-            "Във всяка ракла — комплект за един човек"],
+            "Хванете дивана отдолу, отпред, с две ръце и го издърпайте към себе си",
+            "Преди това проверете дали зад дивана има достатъчно място, за да се отвори",
+            "В дивана ще намерите халати, хавлии и спално бельо"],
             note: "Моля ви, разтягайте дивана само когато сте повече гости." },
-          en: { t: "Sofa bed", steps: [
-            "The living-room sofa opens into a bed for two more guests",
-            "Linen, towels and robes for them — in the two chests under the sofa",
-            "Each chest holds a set for one person"],
+          en: { t: "Sofa bed", s: "Sofa bed", steps: [
+            "Grab the sofa underneath at the front with both hands and pull it towards you",
+            "First make sure there is enough space behind the sofa for it to open",
+            "Inside the sofa you will find robes, towels and bed linen"],
             note: "Please open the sofa bed only when there are more guests." } },
-        { ic: "armchair", img: null, /* №30 видео фотьойла — TODO: как се разтяга */
+        { tile: "icon", ic: "armchair", img: "img/fotyoyl.jpg", /* 09.12 IMG_3504/3510/3513 */
           bg: { t: "Разтегателни фотьойли", s: "Фотьойл легло", steps: [
-            "В спалните има фотьойли, които стават на легло",
-            "Завивки, чаршафи, хавлии и халати за тях — в гардероба над пералнята и сушилнята"],
+            "Хванете фотьойла отдолу, отпред, и го издърпайте към себе си",
+            "Фотьойлът се разтяга на легло за един човек",
+            "Завивки, чаршафи и хавлии — в шкафа над пералнята, 2-ри етаж. Във всяко отделение — комплект за един гост",
+            "Високо е? Ползвайте малката дървена стълбичка в коридора"],
             note: "Моля ви, ползвайте фотьойлите и допълнителното бельо само когато сте повече гости." },
           en: { t: "Pull-out armchairs", s: "Armchair bed", steps: [
-            "The bedrooms have armchairs that turn into beds",
-            "Blankets, sheets, towels and robes for them — in the cupboard above the washer and dryer"],
-            note: "Please use the armchairs and extra linen only when there are more guests." } },
+            "Grab the armchair underneath at the front and pull it towards you",
+            "The armchair opens into a bed for one person",
+            "Duvets, sheets and towels — in the cupboard above the washing machine, 2nd floor. Each compartment holds a set for one guest",
+            "Too high? Use the small wooden step stool in the hallway"],
+            note: "Please use the armchairs and the extra linen only when there are more guests." } },
         { ic: "wifi", img: null, wifiQr: true, /* №15 рутерът */
           bg: { t: "Wi‑Fi и интернет", s: "Wi‑Fi", steps: [
             "Мрежа: A1_4283 · Парола: 4C6ACD2562",
@@ -110,7 +114,7 @@ window.MEZ_DATA = {
             "Blue light? Press the display — it turns red",
             "The water will be hot in about 20 minutes",
             "Still cold? Message Nicky"] } },
-        { tile: "icon", ic: "bulb", img: "img/osvetlenie-stalbi.jpg", /* 08.12 IMG_3268/3269: бутоните под стълбите до алармата */
+        { ic: "bulb", thumb: "img/osvetlenie-stalbishte.jpg", img: "img/osvetlenie-stalbi.jpg", /* 08.12 IMG_3268/3269: бутоните под стълбите до алармата */
           bg: { t: "Осветление", steps: [
             "Лампите на стълбището: трите бутона под стълбите — над панела на алармата",
             "Всеки бутон пуска и спира една от трите лампи",
@@ -121,24 +125,32 @@ window.MEZ_DATA = {
             "Each button switches one of the three lamps on and off",
             "The garden lights switch on automatically",
             "Want darkness to watch the stars? Message Nicky — we turn them off"] } },
-        { ic: "tv", img: "img/07-hol-trapezaria.jpg", /* №25 */
+        { ic: "tv", thumb: "img/07-hol-trapezaria.jpg", img: "img/tv-dnevna-upatvane.jpg", /* №25; 09.12 IMG_3540 лентата Home на Samsung */
           bg: { t: "Телевизия в дневната", steps: [
-            "Каналите са в приложенията на телевизора — над 100 канала в A1",
-            "Има HBO Max, Netflix и SkyShowtime — безплатно",
-            "Към този наръчник — иконата „Мезинска“"] },
+            "Каналите — приложението „A1 Xplore TV“: над 100 канала. Бутона Home на дистанционното → лентата долу",
+            "HBO Max и SkyShowtime — безплатно",
+            "Всичко за къщата е в приложението „Спа Вила Мезинска“ — иконата „M“"],
+            note: "Netflix не е включен — може да влезете със свой акаунт." },
           en: { t: "TV in the living room", steps: [
-            "Channels are in the TV apps — over 100 channels in A1",
-            "HBO Max, Netflix and SkyShowtime — free of charge",
-            "Back to this guide — the “Mezinska” icon"] } },
-        { ic: "tv", img: "img/08-spalnya.jpg", /* №29 */
+            "Channels — the “A1 Xplore TV” app: over 100 channels. Home button on the remote → the bar at the bottom",
+            "HBO Max and SkyShowtime — free of charge",
+            "Everything about the house is in the “Spa Villa Mezinska” app — the “M” icon"],
+            note: "Netflix is not included — you can sign in with your own account." } },
+        { tile: "icon", ic: "tv", img: "img/tv-spalnya-upatvane.jpg", /* №29; 09.12 IMG_3520/3526/3531; ТВ: Power on behavior = Last used input */
           bg: { t: "Телевизия в спалните", s: "ТВ в спалните", steps: [
-            "Включете телевизора с първото дистанционно",
-            "Включете устройството A1 с второто дистанционно",
-            "Превключете телевизора на HDMI"] },
+            "Включете телевизора — отваря се екранът на A1. „A1 Xplore TV“ — над 200 канала, предаванията се връщат назад",
+            "HBO Max и SkyShowtime — безплатно, на същия екран",
+            "Всичко за къщата — в приложението „Спа Вила Мезинска“: бутона Home на дистанционното на телевизора → иконата „Mezinska“",
+            "Обратно към A1: бутона за вход на дистанционното на телевизора → „HDMI 1 • A1 Smart box“",
+            "Черен екран? Кутийката A1 е на стената под телевизора — проверете дали е включена"],
+            note: "Не става? Пишете на Ники." },
           en: { t: "TV in the bedrooms", s: "Bedroom TV", steps: [
-            "Turn on the TV with the first remote",
-            "Turn on the A1 box with the second remote",
-            "Switch the TV to HDMI"] } },
+            "Turn on the TV — the A1 screen opens. “A1 Xplore TV” — over 200 channels, shows can be rewound",
+            "HBO Max and SkyShowtime — free of charge, on the same screen",
+            "Everything about the house — in the “Spa Villa Mezinska” app: the Home button on the TV remote → the “Mezinska” icon",
+            "Back to A1: the input button on the TV remote → “HDMI 1 • A1 Smart box”",
+            "Black screen? The A1 box is on the wall under the TV — check that it is on"],
+            note: "Not working? Message Nicky." } },
         { ic: "fire", img: "img/06-hol-kamina.jpg", /* №27 */
           bg: { t: "Камината", steps: [
             "Слагайте само по 2–3 цепеници наведнъж",
@@ -461,6 +473,19 @@ window.MEZ_DATA = {
             "The valve is behind them — on the right, in the gap between the washer and the dryer",
             "Turn the handle across the pipe — the water stops",
             "Then message Nicky"] } },
+        { tile: "icon", ic: "leak", img: "img/kran-glaven.jpg", /* 09.12 IMG_3350–3356: шахтата вдясно от входната врата */
+          bg: { t: "Главен спирателен кран", s: "Главен кран", steps: [
+            "Шахтата с крана е вдясно от входната врата на къщата",
+            "Капакът е лек — подпъхнете под ръба му предмет от кухнята, например ножица",
+            "Повдигнете капака и го махнете",
+            "Завъртете дръжката на крана напреки на тръбата — водата в къщата спира"],
+            note: "Ползвайте го, когато тече вода и не спира. После пишете на Ники." },
+          en: { t: "Main water shut-off valve", s: "Main valve", steps: [
+            "The valve is in the small pit to the right of the front door",
+            "The cover is light — slide something from the kitchen, like scissors, under its edge",
+            "Lift the cover and put it aside",
+            "Turn the valve handle across the pipe — the water to the house stops"],
+            note: "Use it when water is leaking and will not stop. Then message Nicky." } },
         { tile: "icon", ic: "bolt", img: "img/tablo-tok.jpg", /* 08.12 снимки IMG_3264–3266: главното табло в дневната */
           bg: { t: "Няма ток? Проверете таблото", s: "Няма ток?", steps: [
             "Няма ток в цялото село? Изчакайте — обикновено е за кратко",
