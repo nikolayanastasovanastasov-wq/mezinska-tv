@@ -13,7 +13,10 @@ body{background:var(--night);color:var(--cream);font:400 17px/1.5 'Jost',system-
 h1{font:400 28px 'Forum',serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
 label{display:block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
 input,select,textarea{width:100%;padding:13px 14px;font:400 18px 'Jost';background:var(--navy);color:var(--cream);border:1px solid var(--line);border-radius:8px}
-.row{display:flex;gap:10px}.row>div{flex:1}
+.row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;min-height:52px;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+input[type=date]:invalid,input[type=date][value=""]{color:var(--muted)}
 button,.b{display:block;width:100%;margin-top:12px;padding:15px;border:0;border-radius:8px;background:var(--gold);color:var(--night);font:500 15px 'Jost';letter-spacing:.16em;text-transform:uppercase;text-align:center;text-decoration:none}
 .b.o{background:transparent;color:var(--cream);border:1px solid var(--line)}
 #out{display:none;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
@@ -32,7 +35,7 @@ textarea{height:210px;font-size:15px;line-height:1.45}
   <div><label>Код на кутията</label><input id="c" inputmode="numeric" placeholder="1234"></div>
   <div><label>Език</label><select id="l"><option value="bg">Български</option><option value="en">English</option></select></div>
 </div>
-<p class="hint">Кодът се помни на този компютър — не се пише всеки път. Гостът го вижда само от деня на пристигането до деня на напускането.</p>
+<p class="hint">Кодът се помни на това устройство — пише се само първия път. Гостът го вижда само от деня на пристигането до деня на напускането.</p>
 <button id="go">Направи линка</button>
 
 <div id="out">
