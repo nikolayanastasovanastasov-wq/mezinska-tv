@@ -86,7 +86,7 @@ function range(a, d) {
 }
 try {
   var hm = location.hash.match(/c=(\d+)/); // линк за Николай: nov.html#c=КОД → запомня кода на това устройство, без да е във файла
-  if (hm) { localStorage.setItem('mez-code', hm[1]); history.replaceState(null, '', location.pathname); }
+  if (hm) { if (hm[1].length >= 4) localStorage.setItem('mez-code', hm[1]); history.replaceState(null, '', location.pathname); }
   var DEF = '4156'; // кодът на кутията по подразбиране (решение на Николай 10.12.2026: да е вграден)
   var mc = localStorage.getItem('mez-code');
   if (!mc || mc.length < DEF.length) { mc = DEF; localStorage.setItem('mez-code', mc); }
