@@ -31,3 +31,31 @@ window.MEZ_CONFIG = {
   // Език по подразбиране: "bg" или "en"
   lang: "bg"
 };
+
+/* ----------------------------------------------------------------
+   Гостът идва автоматично от приложението за резервации
+   (app.spavillamezinska.com). Ако по-горе е написано име на ръка — то печели.
+   Показва се само първото име и датата на напускане.
+   ---------------------------------------------------------------- */
+(function () {
+  var C = window.MEZ_CONFIG, URL = 'https://app.spavillamezinska.com/tv.php?k=c56a45fd1163a925';
+  if (C.guest) return;
+  function apply(o) { if (!o) return; C.guest = o.guest || ''; C.checkout = o.checkout || ''; if (o.lang === 'bg' || o.lang === 'en') C.lang = o.lang; }
+  var cache = null; try { cache = localStorage.getItem('mz_gost'); } catch (e) { }
+  try { apply(JSON.parse(cache || 'null')); } catch (e) { }
+  function check() {
+    var x = new XMLHttpRequest();
+    x.open('GET', URL + '&t=' + Date.now()); x.timeout = 8000;
+    x.onload = function () {
+      if (x.status !== 200) return;
+      var o; try { o = JSON.parse(x.responseText); } catch (e) { return; }
+      var nov = JSON.stringify({ guest: o.guest || '', checkout: o.checkout || '', lang: o.lang || '' });
+      if (nov === (cache || JSON.stringify({ guest: '', checkout: '', lang: '' }))) return;
+      try { localStorage.setItem('mz_gost', nov); } catch (e) { }
+      cache = nov; location.reload();   // смяна на госта → начален екран с новото име
+    };
+    x.send();
+  }
+  setTimeout(check, 3000);
+  setInterval(check, 20 * 60000);
+})();
